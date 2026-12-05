@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    / Does not list this website on Google Search results. /
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>my secret homework</title>
+    <style>
+        :root {
+            --primary: #d6c382;
+            --secondary: #1c446c;
+            --bg: #f4f7fa;
+            --card: #ffffff;
+            --accent: #2196F3;
+            --success: #4caf50;
+            --fail: #f44336;
+            --black: #000000;
+            --pink: #a6d1db;
+        }
+        body { font-family: 'Times New Roman', Arial, sans-serif; margin: 0; padding: 0; background-color: var(--bg); color: #333; }
+        
+        /* FULL SCREEN SLIDE SYSTEM */
+        .slide-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; z-index: 9999; transition: 0.4s ease-in-out;
+        }
+        
+        /* CONTENT SLIDE DESIGN WRAPPER */
+        .welcome-card { background: rgba(255,255,255,0.1); padding: 35px; border-radius: 16px; backdrop-filter: blur(10px); max-width: 850px; width: 90%; box-shadow: 0 8px 32px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; text-align: center; }
+        .welcome-card h1 { margin-top: 0; font-size: 35px; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 12px; color: white; }
+        .welcome-card h3 { color: #e0e6ed; font-weight: 500; }
+            
+        /* BUTTON NAVIGATION CONTROLS */
+        .nav-btn-row { display: flex; gap: 15px; margin-top: 20px; width: 100%; justify-content: center; }
+        .proceed-btn { background: #d0e074; color: var(--black); border: none; padding: 12px 24px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; flex: 1; max-width: 300px; }
+        .proceed-btn:hover { background: var(--success); color: white; transform: translateY(-5px); }
+        .back-btn { background: rgba(0, 0, 0, 0.4); color: white; border: 1px solid rgba(255,255,255,0.4); padding: 12px 24px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.5s; flex: 1; max-width: 150px; }
+        .back-btn:hover { background: rgba(0, 0, 0, 0.6); transform: translateY(-2px); }
+
+        /* PHOTO GRID FOR TEAM SLIDE */
+        .team-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 20px 0; }
+        .team-member { background: rgba(255,255,255,0.1); padding: 12px 8px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); text-align: center; }
+        .team-member img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid white; background-color: #ddd; margin-bottom: 8px; }
+        .member-name { font-weight: bold; font-size: 22px; margin-bottom: 3px; display: block; color: rgb(5, 0, 0); }
+        .member-role { font-size: 17px; color: #e1e8f0; display: block; }
+
+        /* WORKSPACE FORMS ALIGNED INSIDE CARDS */
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; text-align: left; margin-top: 15px; }
+        .input-field { margin-bottom: 8px; }
+        label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 4px; color: #fff; }
+        input, select { width: 100%; padding: 8px; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; box-sizing: border-box; font-size: 14px; background: white; color: #333; }
+        
+        .action-btn { background-color: var(--pink); color: rgb(2, 48, 9); border: none; padding: 10px; border-radius: 6px; cursor: pointer; width: 100%; font-size: 15px; font-weight: bold; margin-top: 10px; transition: 0.2s; }
+        .action-btn:hover { background-color: var(--primary); color: #333; }
+        
+        /* OUTPUT RESULTS BOXES */
+        .output-panel { margin-top: 15px; padding: 12px; border-radius: 6px; display: none; text-align: left; font-size: 14px; }
+        .pass { background-color: #def2d6; color: #265416; border-left: 5px solid var(--success); }
+        .fail { background-color: #fce8e6; color: #8a241b; border-left: 5px solid var(--fail); }
+        .canvas-container { text-align: center; margin-top: 15px; background: #fff; padding: 10px; border: 1px dashed rgba(255,255,255,0.4); border-radius: 6px; }
+        canvas { background: #fafafa; border: 1px solid #eaeaea; max-width: 100%; }
+        .math-step { font-family: monospace; font-size: 12px; background: rgba(255,255,255,0.8); padding: 2px 6px; border-radius: 3px; display: inline-block; margin: 2px 0; color: #333; }
+        .flow-note { font-size: 12px; color: #fff; margin-top: 8px; font-style: italic; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 4px; }
+   
+   /* --- HOVER TO REVEAL DRAWING SYSTEM --- */
+.elevation-box {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+/* Hide the white image container completely by default */
+.elevation-box .hide-photo {
+    height: 0px !important; /* Forces it to collapse to 0 height */
+    opacity: 0;
+    overflow: hidden; /* Stops images from leaking out while hidden */
+    padding: 0px !important; /* Removes inner spaces */
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* Ultra smooth slide open */
+}
+/* Open up smoothly only when mouse hovers over the specific card container */
+.elevation-box:hover .hide-photo {
+    height: 260px !important; /* Re-expands back to your original height layout */
+    opacity: 1;
+    padding: 6px !important;
+}
+/* Change the text color to gold when your mouse hovers over it */
+.elevation-box:hover span {
+    color: var(--primary) !important;
+    font-weight: bold;
+    transform: scale(1.05);
+}
+
+   /* Update just this single hover block selector up in your style area */
+.elevation-box:hover .hide-photo {
+    height: var(--target-height, 260px) !important; /* Dynamically reads the custom card height */
+    opacity: 1;
+    padding: 6px !important;
+}
+
+   </style>
+</head>
+<body>
+
+<!-- SLIDE 1: WELCOME SCREEN -->
+<div id="slide-1" class="slide-screen">
+    <div class="welcome-card">
+        <h1 style="margin-bottom: 50px;">Secret Homework</h1>
+        <h3 style="margin-bottom: 50px; line-height: 1.2;">RCD ASSIGNMENT<br>(Dec 2026)</h3>
+        
+        <!-- The long divider line (Fixed syntax and increased bottom margin to 40px) -->
+        <hr style="width: 100%; border: 0; border-top: 1px solid #cccccc; margin: 0 auto 15px auto;">
+        
+        <!-- Three Lines of University Details -->
+        <div style="margin-bottom: 35px; line-height: 1.6;">
+            <p style="font-size: 18px; font-weight: bold; color: #190f52; margin: 0;">Universiti Malaysia Sabah</p>
+            <p style="font-size: 16px; color: #190f52; margin: 0;">KA34303 Reinforced Concrete Design</p>
+                       <p style="font-size: 14px; color: #190f52; margin: 0;">Inspired by Khairie Akmalie (classmate)</p>
+        </div>
+        
+        <div class="nav-btn-row">
+            <button class="proceed-btn" onclick="switchSlide('slide-1', 'slide-2')">Meet Our Members</button>
+        </div>
+    </div>
+</div>
+
+
+  <!-- SLIDE 2: GROUP MEMBER PHOTOS -->
+  <div id="slide-2" class="slide-screen" style="display:none; opacity:0;">
+      <div class="welcome-card">
+          <h1>GROUP 3</h1>
+          <p style="color: #e0e6ed; margin-top: -5px; font-size: 20px;">We are from BK24</p>
+          
+          <div class="team-grid">
+              <div class="team-member">
+                  <img src="Charlette.png" alt="Member 1">
+                  <span class="member-name">Charlette</span>
+                  <span class="member-role">BK24160308</span>
+              </div>
+              <div class="team-member">
+                  <img src="Charlene.png" alt="Member 2">
+                  <span class="member-name">Charlene</span>
+                  <span class="member-role">BK24110114</span>
+              </div>
+              <div class="team-member">
+                  <img src="Kelvin.png" alt="Member 3">
+                  <span class="member-name">Kelvin</span>
+                  <span class="member-role">BK24160269</span>
+              </div>
+              <div class="team-member">
+                  <img src="Salma.png" alt="Member 4">
+                  <span class="member-name">Salma</span>
+                  <span class="member-role">BK24110103</span>
+              </div>
+           <div 
+           class="team-member">
+    <img src="Syed.png" alt="Member 5">
+    <!-- Added custom inline font sizes below -->
+    <span class="member-name" style="font-size: 16px;">Syed Muhd Danial</span>
+              <span class="member-role">BK24110172</span>
+</div>
+
+          </div>
+          
+          <div class="nav-btn-row">
+              <button class="back-btn" onclick="switchSlide('slide-2', 'slide-1')">Back</button>
+              <button class="proceed-btn" onclick="switchSlide('slide-2', 'slide-3')">View Our House Plans</button>
+          </div>
+      </div>
+  </div>
+
+<!-- SLIDE 3: ARCHITECTURAL PLANS SEPARATOR -->
+<div id="slide-3" class="slide-screen" style="display:none; opacity:0;">
+    <div class="welcome-card" style="max-width: 1050px; width: 95%; margin: 0 auto;">
+        <h1>AutoCAD Plan - Elevations</h1>
+        <p style="color: #e0e6ed; margin-top: -5px; font-size: 18px;">The house looks like this</p>
+        
+        <div style="display: flex; gap: 16px; justify-content: center; width: 100%; box-sizing: border-box; margin: 25px 0;">
+            
+            <!-- CARD 1: FRONT ELEVATION -->
+            <div class="elevation-box" style="flex: 1; background: rgba(255,255,255,0.1); padding: 12px; border-radius: 12px; text-align: center; box-sizing: border-box;">
+                <div class="hide-photo" style="background: white; border-radius: 6px; padding: 6px; display: flex; justify-content: center; align-items: center; height: 260px; box-sizing: border-box;">
+                    <img src="FrontElevation.png" alt="Front Elevation" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+                <span style="display:block; margin-top: 8px; font-size: 20px; font-weight: 500; color: #ffffff;">Front Elevation</span>
+            </div>
+
+            <!-- CARD 2: LEFT ELEVATION -->
+            <div class="elevation-box" style="flex: 1; background: rgba(255,255,255,0.1); padding: 12px; border-radius: 12px; text-align: center; box-sizing: border-box;">
+                <div class="hide-photo" style="background: white; border-radius: 6px; padding: 6px; display: flex; justify-content: center; align-items: center; height: 260px; box-sizing: border-box;">
+                    <img src="LeftElevation.png" alt="Left Elevation" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+                <span style="display:block; margin-top: 8px; font-size: 20px; font-weight: 500; color: #ffffff;">Left Elevation</span>
+            </div>
+
+            <!-- CARD 3: RIGHT ELEVATION -->
+            <div class="elevation-box" style="flex: 1; background: rgba(255,255,255,0.1); padding: 12px; border-radius: 12px; text-align: center; box-sizing: border-box;">
+                <div class="hide-photo" style="background: white; border-radius: 6px; padding: 6px; display: flex; justify-content: center; align-items: center; height: 260px; box-sizing: border-box;">
+                    <img src="RightElevation.png" alt="Right Elevation" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+                <span style="display:block; margin-top: 8px; font-size: 20px; font-weight: 500; color: #ffffff;">Right Elevation</span>
+            </div>
+            
+        </div>
+        
+        <div class="nav-btn-row">
+            <button class="back-btn" onclick="switchSlide('slide-3', 'slide-2')">Back</button>
+            <button class="proceed-btn" onclick="switchSlide('slide-3', 'slide-4')">Floor Plan Layout</button>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 4: ARCHITECTURAL PLANS SEPARATOR -->
+<div id="slide-4" class="slide-screen" style="display:none; opacity:0;">
+    <!-- Expanded max-width slightly to prevent layout squeezing -->
+    <div class="welcome-card" style="max-width: 1050px; width: 95%; margin: 0 auto;">
+        <h1>AutoCAD Plan - Floors</h1>
+           <p style="color: #e0e6ed; margin-top: -5px; font-size: 18px;">The floorplans look like these</p>
+        <div style="display: flex; gap: 16px; justify-content: center; margin: 25px 0; width: 100%; box-sizing: border-box;">
+            
+            <!-- GROUND FLOOR PLAN -->
+            <div class="elevation-box" style="flex: 1; background: rgba(255,255,255,0.1); padding: 12px; border-radius: 12px; text-align: center;">
+                <!-- The hover style smoothly handles expanding the white card box up to 300px -->
+                <div class="hide-photo" style="background: white; border-radius: 6px; padding: 6px; display: flex; justify-content: center; align-items: center; height: 300px; box-sizing: border-box; --target-height: 300px;">
+                    <img src="GroundFloorPlan.png" alt="Ground Plan" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+                <span style="display:block; margin-top: 8px; font-size: 20px; font-weight: 500; color: #ffffff;">Ground Floor Plan</span>
+            </div>
+
+            <!-- FIRST FLOOR PLAN -->
+            <div class="elevation-box" style="flex: 1; background: rgba(255,255,255,0.1); padding: 12px; border-radius: 12px; text-align: center;">
+                <div class="hide-photo" style="background: white; border-radius: 6px; padding: 6px; display: flex; justify-content: center; align-items: center; height: 300px; box-sizing: border-box; --target-height: 300px;">
+                    <img src="FirstFloorPlan.png" alt="First Plan" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+                <span style="display:block; margin-top: 8px; font-size: 20px; font-weight: 500; color: #ffffff;">First Floor Plan</span>
+            </div>
+
+            <!-- ROOF PLAN (Fixed uniform height alignment) -->
+            <div class="elevation-box" style="flex: 1; background: rgba(255,255,255,0.1); padding: 12px; border-radius: 12px; text-align: center;">
+                <div class="hide-photo" style="background: white; border-radius: 6px; padding: 6px; display: flex; justify-content: center; align-items: center; height: 300px; box-sizing: border-box; --target-height: 300px;">
+                    <img src="RoofPlan.png" alt="Roof" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                </div>
+                <span style="display:block; margin-top: 8px; font-size: 20px; font-weight: 500; color: #ffffff;">Roof Plan</span>
+            </div>
+            
+        </div>
+        
+        <div class="nav-btn-row">
+            <button class="back-btn" onclick="switchSlide('slide-4', 'slide-3')">Back</button>
+            <button class="proceed-btn" onclick="switchSlide('slide-4', 'slide-5')">Element 1: Slab</button>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 5: SLAB CALCULATOR FORM -->
+<div id="slide-5" class="slide-screen" style="display:none; opacity:0;">
+    <!-- Expanded max-width slightly for clean side-by-side inputs -->
+    <div class="welcome-card" style="max-width: 950px; width: 95%; margin: 0 auto;">
+        <h1>Slab Analysis</h1>
+        
+        <!-- Enhanced descriptive text with structured design parameters -->
+        <p style="color: #e0e6ed; font-size: 15px; max-width: 700px; margin: 0 auto 25px auto; line-height: 1.5;">
+            Using <strong style="color: #fff;">Eurocode 2</strong> parameters: <span style="font-family: 'Courier New', Courier, monospace; background: rgba(0,0,0,0.2); padding: 2px 6px; border-radius: 4px;">wEd = 1.35 Gk + 1.5 Qk</span>.
+        </p>
+        
+        <!-- Input Form Row Container -->
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 25px; width: 100%; box-sizing: border-box;">
+            
+            <!-- INPUT 1: SLAB THICKNESS -->
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); text-align: left; box-sizing: border-box;">
+                <label for="stepA_h" style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 8px;">Slab Thickness (mm):</label>
+                <input type="number" id="stepA_h" value="150" step="5" min="50" max="500" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: #fff; font-size: 16px; font-weight: bold; text-align: center; box-sizing: border-box;">
+            </div>
+            
+            <!-- INPUT 2: FLOOR FINISHES -->
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); text-align: left; box-sizing: border-box;">
+                <label for="stepA_finishes" style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 8px;">Finishes &amp; Tiles (kN/m²):</label>
+                <input type="number" id="stepA_finishes" value="1.2" step="0.1" min="0" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: #fff; font-size: 16px; font-weight: bold; text-align: center; box-sizing: border-box;">
+            </div>
+            
+            <!-- INPUT 3: LIVE LOAD -->
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); text-align: left; box-sizing: border-box;">
+                <label for="stepA_qk" style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 8px;">Residential Live Load (kN/m²):</label>
+                <input type="number" id="stepA_qk" value="2.0" step="0.5" min="0" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: #fff; font-size: 16px; font-weight: bold; text-align: center; box-sizing: border-box;">
+            </div>
+            
+        </div> <!-- Closes Row 1 -->
+
+        <!-- SECOND ROW CONTAINER: GEOMETRY SPANS (Creates the row directly below) -->
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 25px; width: 100%; box-sizing: border-box;">
+
+            <!-- INPUT 4: LONGER SPAN Ly -->
+
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); text-align: left; box-sizing: border-box;">
+                <label for="stepA_Ly" style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 8px;">Longer Span, Ly (m):</label>
+                <input type="number" id="stepA_Ly" value="6.0" step="0.1" min="0.1" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: #fff; font-size: 16px; font-weight: bold; text-align: center; box-sizing: border-box;">
+            </div>
+
+            <!-- INPUT 5: SHORTER SPAN Lx -->
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); text-align: left; box-sizing: border-box;">
+                <label for="stepA_Lx" style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 8px;">Shorter Span, Lx (m):</label>
+                <input type="number" id="stepA_Lx" value="4.5" step="0.1" min="0.1" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: #fff; font-size: 16px; font-weight: bold; text-align: center; box-sizing: border-box;">
+            </div>
+            
+        </div>
+        
+        <!-- Action Trigger Button -->
+        <button class="action-btn" onclick="runStepA()" style="padding: 12px 24px; font-size: 16px; font-weight: bold; cursor: pointer; margin-bottom: 20px;">
+            Calculate Ultimate Design Loading, wEd
+        </button>
+        
+        <!-- Calculated Output Dashboard Area -->
+        <div id="stepA_output" class="output-panel" style="text-align: left; line-height: 1.6;"></div>
+
+        <!-- Layout Navigation Panel -->
+        <div class="nav-btn-row">
+            <button class="back-btn" onclick="switchSlide('slide-5', 'slide-4')">Back</button>
+            <button class="proceed-btn" onclick="switchSlide('slide-5', 'slide-6')">Element 2: Beam</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- SLIDE 6: BEAM CALCULATOR FORM + SFD/BMD CANVAS -->
+<div id="slide-6" class="slide-screen" style="display:none; opacity:0;">
+    <div class="welcome-card" style="max-width: 950px; width: 95%; margin: 0 auto;">
+        <h1>Beam Analysis, BMD &amp; SFD</h1>
+        <p style="color: #e0e6ed; font-size: 14px; margin-bottom: 25px;">Combines slab actions with wall weights to check main rebars.</p>
+        
+        <div class="grid-3" style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px;">
+            <!-- INPUT 1: BEAM SPAN -->
+            <div class="input-field" style="flex: 1; min-width: 250px; text-align: left;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 6px;">AutoCAD Beam Span, L (m):</label>
+                <input type="number" id="stepB_L" value="4.5" style="width: 100%; padding: 10px; border-radius: 6px; text-align: center; box-sizing: border-box;">
+            </div>
+            
+            <!-- INPUT 2: TRIBUTARY WIDTH -->
+            <div class="input-field" style="flex: 1; min-width: 250px; text-align: left;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 6px;">Tributary Room Width (m):</label>
+                <input type="number" id="stepB_trib" value="3.5" style="width: 100%; padding: 10px; border-radius: 6px; text-align: center; box-sizing: border-box;">
+            </div>
+            
+           <!-- INPUT 3: UPDATED AUTOMATIC READ-ONLY ELEMENT -->
+<div class="input-field" style="flex: 1; min-width: 250px; text-align: left;">
+    <label style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 6px;">Slab Distribution Profile:</label>
+    
+    <!-- Clean, non-editable visual display tracking element -->
+    <input type="text" id="stepB_type_display" value="Auto-Calculated From Ly/Lx" disabled style="width: 100%; padding: 10px; border-radius: 6px; text-align: center; background: rgba(255,255,255,0.15); color: #ffffff; font-weight: bold; border: 1px solid rgba(255,255,255,0.3); cursor: not-allowed; box-sizing: border-box;">
+    
+    <!-- Hidden input element so your existing runStepB() code continues to work perfectly without breaking -->
+    <input type="hidden" id="stepB_type" value="twoWay">
+</div>
+
+            
+            <!-- INPUT 4: BRICK WALL HEIGHT -->
+            <div class="input-field" style="flex: 1; min-width: 250px; text-align: left;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 6px;">Brick Wall Height on Beam (m):</label>
+                <input type="number" id="stepB_wallH" value="3.0" style="width: 100%; padding: 10px; border-radius: 6px; text-align: center; box-sizing: border-box;">
+            </div>
+            
+            <!-- INPUT 5: BEAM WIDTH -->
+            <div class="input-field" style="flex: 1; min-width: 250px; text-align: left;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 6px;">Beam Width, b (mm):</label>
+                <input type="number" id="stepB_b" value="250" style="width: 100%; padding: 10px; border-radius: 6px; text-align: center; box-sizing: border-box;">
+            </div>
+            
+            <!-- INPUT 6: EFFECTIVE DEPTH -->
+            <div class="input-field" style="flex: 1; min-width: 250px; text-align: left;">
+                <label style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 6px;">Effective Depth, d (mm):</label>
+                <input type="number" id="stepB_d" value="400" style="width: 100%; padding: 10px; border-radius: 6px; text-align: center; box-sizing: border-box;">
+            </div>
+        </div>
+        
+        <button class="action-btn" onclick="runStepB()" style="padding: 12px 24px; font-size: 15px; font-weight: bold; margin-bottom: 20px;">
+            Calculate Loads, Generate BMD &amp; SFD
+        </button>
+        
+        <!-- Output Panel -->
+        <div id="stepB_output" class="output-panel" style="text-align: left; line-height: 1.6;"></div>
+        
+        <!-- FIXED CANVAS BOX (Removed !important so standard .style.display='flex' can open it) -->
+        <div class="canvas-container" id="beam_canvas_box" style="display: none; background: white; padding: 15px; border-radius: 8px; margin: 20px auto; max-width: 100%; box-sizing: border-box; justify-content: center;">
+            <canvas id="beamCanvas" width="750" height="200" style="max-width: 100%; height: auto;"></canvas>
+        </div>
+        
+        <div class="nav-btn-row" style="margin-top: 25px;">
+            <button class="back-btn" onclick="switchSlide('slide-6', 'slide-5')">Back</button>
+            <button class="proceed-btn" onclick="switchSlide('slide-6', 'slide-7')">Element 3: Column</button>
+        </div>
+    </div>
+</div>
+
+
+  <!-- SLIDE 7: COLUMN CALCULATOR FORM + CORE SECTION CANVAS -->
+  <div id="slide-7" class="slide-screen" style="display:none; opacity:0;">
+      <div class="welcome-card">
+          <h1>Column Design</h1>
+          <p style="color: #e0e6ed; font-size: 14px;">Gathers the support reaction results from beams for detail cross-sections.</p>
+          
+          <div class="grid-3">
+              <div class="input-field"><label>Roof Truss Load (kN):</label><input type="number" id="stepC_roof" value="150" style="text-align: center;"></div>
+              
+              <!-- UPDATED: Replaced manual number input field with the automated location dropdown -->
+              <div class="input-field">
+                  <label style="color: #fff; font-weight: 600; font-size: 13px;">Column Location Profile:</label>
+                  <select id="stepC_locationType" style="width: 100%; padding: 8px; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; box-sizing: border-box; font-size: 14px; background: white; color: #333; text-align: center; text-align-last: center;">
+                      <option value="corner">Corner Column (Supports 2 Beams)</option>
+                      <option value="edge">Edge Column (Supports 3 Beams)</option>
+                      <option value="internal">Internal Column (Supports 4 Beams)</option>
+                  </select>
+              </div>
+              
+              <div class="input-field"><label>Column Width, b (mm):</label><input type="number" id="stepC_b" value="300" style="text-align: center;"></div>
+              <div class="input-field"><label>Column Depth, h (mm):</label><input type="number" id="stepC_h" value="450" style="text-align: center;"></div>
+              <div class="input-field"><label>Rebar Diameter Core (mm):</label><input type="number" id="stepC_dia" value="20" style="text-align: center;"></div>
+          </div>
+          <button class="action-btn" onclick="runStepC()">Verify Column Axial Capacity</button>
+          <div id="stepC_output" class="output-panel"></div>
+          
+          <!-- FIXED CANVAS BOX -->
+          <div class="canvas-container" id="col_canvas_box" style="display: none; background: white; padding: 15px; border-radius: 8px; margin: 20px auto; width: fit-content; text-align: center; box-sizing: border-box;">
+              <canvas id="colCanvas" width="200" height="200" style="display: block; margin: 0 auto Pap;"></canvas>
+          </div>
+
+          <div class="nav-btn-row">
+              <button class="back-btn" onclick="switchSlide('slide-7', 'slide-6')">Back</button>
+              <button class="proceed-btn" style="background:var(--primary); color:#333;" onclick="alert('Presentation Deck Complete! All Eurocode parameters calculated successfully.')">Assignment Calculation Finished!</button>
+          </div>
+      </div>
+  </div>
+
+  <script>
+      let global_w_slab = 0;
+      let global_V_beam = 0;
+      let global_slab_type = "twoWay"; 
+
+      // CORE PRESENTATION ENGINE SLIDE NAVIGATION MANAGER
+      function switchSlide(currentId, nextId) {
+          document.getElementById(currentId).style.opacity = '0';
+          setTimeout(() => {
+              document.getElementById(currentId).style.display = 'none';
+              let nextSlide = document.getElementById(nextId);
+              nextSlide.style.display = 'flex';
+              setTimeout(() => { nextSlide.style.opacity = '1'; }, 50);
+          }, 400);
+      }
+
+
+      function runStepA() {
+    let h = parseFloat(document.getElementById('stepA_h').value);
+    let finishes = parseFloat(document.getElementById('stepA_finishes').value);
+    let qk = parseFloat(document.getElementById('stepA_qk').value);
+    
+    // Extract the new dimensional span values from Slide 5
+    let ly = parseFloat(document.getElementById('stepA_Ly').value) || 0;
+    let lx = parseFloat(document.getElementById('stepA_Lx').value) || 1;
+    
+    // Eurocode 2 aspect ratio check calculation mechanics
+    let ratio = ly / lx;
+    global_slab_type = (ratio > 2.0) ? "oneWay" : "twoWay";
+    let typeLabel = (global_slab_type === "oneWay") ? "One-Way Layout (Ly/Lx > 2)" : "Two-Way Layout (Ly/Lx ≤ 2)";
+    
+    let gk_slab = (h / 1000) * 25;
+    global_w_slab = (1.35 * (gk_slab + finishes)) + (1.5 * qk);
+    
+    let out = document.getElementById('stepA_output'); 
+    out.style.display = "block"; 
+    out.className = "output-panel pass";
+    
+    // Outputs the structural profile verification parameters into your clean dashboard lines
+    out.innerHTML = `
+        <div style="padding: 6px; line-height: 1.6; text-align: left;">
+            <p style="margin: 0 0 4px 0; font-size: 15px;">
+                <strong>Slab Aspect Ratio (Ly/Lx):</strong> ${ratio.toFixed(2)} &rarr; <span style="color: #1c446c; font-weight: bold;">${typeLabel}</span>
+            </p>
+            <p style="margin: 0 0 4px 0; font-size: 15px;">
+                <strong>Factored Design Load (wEd):</strong> ${global_w_slab.toFixed(2)} kN/m²
+            </p>
+            <p style="margin: 0 0 4px 0; font-size: 15px;">
+                <strong>Characteristic Slab Self-Weight (gk):</strong> ${gk_slab.toFixed(2)} kN/m²
+            </p>
+            <p style="margin: 0; font-size: 16px; color: #2ecc71;">
+                These values are saved! Proceed to run for next element, beam.
+            </p>
+        </div>
+    `;
+
+     document.getElementById('stepB_type').value = global_slab_type;
+      document.getElementById('stepB_type_display').value = (global_slab_type === "oneWay") ? "One-Way Layout Split" : "Two-Way Approximation";
+}
+
+
+  function runStepB() {
+    if (global_w_slab === 0) { 
+        alert("Slab loading empty! Go back to Slide 5 and execute it first."); 
+        return; 
+    }
+    
+    let L = parseFloat(document.getElementById('stepB_L').value);
+    let trib = parseFloat(document.getElementById('stepB_trib').value);
+    let distType = document.getElementById('stepB_type').value;
+    let wallH = parseFloat(document.getElementById('stepB_wallH').value);
+    let b = parseFloat(document.getElementById('stepB_b').value);
+    let d = parseFloat(document.getElementById('stepB_d').value);
+
+    // Structural load distribution mechanics
+    let slab_contribution = (distType === "oneWay") ? global_w_slab * (trib / 2) : global_w_slab * (trib / 3);
+    let w_Ed = slab_contribution + (1.35 * (wallH * 2.6)) + (1.35 * (((b / 1000) * (d / 1000)) * 25));
+    let V_Ed = (w_Ed * L) / 2; 
+    let M_Ed = (w_Ed * L * L) / 8; 
+    global_V_beam = V_Ed;
+
+    // Eurocode 2 stress verification factor (K)
+    let K = (M_Ed * 1000000) / (b * (d * d) * 30); 
+    let out = document.getElementById('stepB_output'); 
+    out.style.display = "block";
+    
+    if (K > 0.167) { 
+        out.className = "output-panel fail"; 
+        out.innerHTML = `
+            <div style="padding: 6px; color: #e74c3c;">
+                <strong>❌ Section Overstressed (K = ${K.toFixed(3)} &gt; 0.167)!</strong>
+                <p style="margin: 4px 0 0 0; font-size: 13px; color: #f39c12;">Action required: Increase beam width (b) or effective depth (d).</p>
+            </div>
+        `; 
+        return; 
+    }
+
+    // Reinforcement design lever arm calculation (z)
+    let z = Math.min(0.95 * d, d * (0.5 + Math.sqrt(0.25 - (K / 1.134)))); 
+    let As_req = (M_Ed * 1000000) / (0.87 * 500 * z);
+    
+    out.className = "output-panel pass"; 
+    
+    // Output formatted with the structural profile type clearly shown on its own line
+    out.innerHTML = `
+        <div style="padding: 6px; line-height: 1.6; text-align: left;">
+            <p style="margin: 0 0 4px 0; font-size: 14px; color: #555555;">
+                <strong>Slab Distribution Profile Passed:</strong> ${distType === "oneWay" ? "One-Way Layout" : "Two-Way Layout"}
+            </p>
+            <p style="margin: 0 0 4px 0; font-size: 15px;">
+                <strong>Combined Design Load (wEd):</strong> ${w_Ed.toFixed(1)} kN/m
+            </p>
+            <p style="margin: 0 0 4px 0; font-size: 15px;">
+                <strong>Design Ultimate Bending Moment (MEd):</strong> ${M_Ed.toFixed(1)} kNm
+            </p>
+            <p style="margin: 0; font-size: 16px; color: #2ecc71;">
+                <strong>Required Main Tension Steel Area (As):</strong> ${Math.round(As_req)} mm²
+            </p>
+        </div>
+    `;
+    
+    document.getElementById('beam_canvas_box').style.setProperty('display', 'flex', 'important');
+    renderSfdBmd('beamCanvas', L, V_Ed, M_Ed);
+}
+
+function runStepC() {
+    // 1. Guard check to make sure preceding calculations aren't empty
+    if (global_V_beam === 0) { 
+        alert("Beam matrix empty! Go back to Slide 6 and execute it first."); 
+        return; 
+    }
+    
+    let roofLoad = parseFloat(document.getElementById('stepC_roof').value);
+    
+    // 2. FIXED: Read your new dropdown profile choice selector instead of a text number box
+    let locationProfile = document.getElementById('stepC_locationType').value;
+    
+    let b = parseFloat(document.getElementById('stepC_b').value);
+    let h = parseFloat(document.getElementById('stepC_h').value);
+    let barDia = parseFloat(document.getElementById('stepC_dia').value);
+
+    // 3. FIXED: Translate the selected dropdown option into a clear numeric multiplier factor
+    let numBeams = 2;
+    if (locationProfile === "edge") { numBeams = 3; }
+    if (locationProfile === "internal") { numBeams = 4; }
+
+    // --- Your original mathematical calculations remain exactly the same below ---
+    let total_N_Ed = roofLoad + (numBeams * global_V_beam);
+    let Ac = b * h; 
+    let Asc = 4 * (Math.PI * (barDia * barDia) / 4);
+    let N_Rd = (0.567 * 30 * (Ac - Asc) + 0.87 * 500 * Asc) / 1000;
+    
+    let out = document.getElementById('stepC_output'); 
+    out.style.display = "block";
+
+    if (total_N_Ed <= N_Rd) {
+        out.className = "output-panel pass"; 
+        out.innerHTML = `
+            <div style="padding: 6px; line-height: 1.6; text-align: left;">
+                <p style="margin: 0 0 4px 0; font-size: 15px;">
+                    <strong>✅ SAFE: N_Ed (${total_N_Ed.toFixed(1)} kN) ≤ Capacity N_Rd (${N_Rd.toFixed(1)} kN)</strong>
+                </p>
+                <p style="margin: 0; font-size: 14px; color: #555555; font-style: italic;">
+                    Profile: 4T${barDia} (${Math.round(Asc)} mm²)
+                </p>
+            </div>
+        `;
+        document.getElementById('col_canvas_box').style.display = "flex"; 
+        renderColumnSection(b, h, barDia);
+    } else { 
+        out.className = "output-panel fail"; 
+        out.innerHTML = `
+            <div style="padding: 6px; color: #e74c3c; text-align: left;">
+                <strong>❌ Overloaded! Enlarge column section.</strong>
+                <p style="margin: 4px 0 0 0; font-size: 13px; color: #f39c12;">N_Ed (${total_N_Ed.toFixed(1)} kN) exceeds Ultimate Capacity N_Rd (${N_Rd.toFixed(1)} kN).</p>
+            </div>
+        `; 
+        document.getElementById('col_canvas_box').style.display = "none"; 
+    }
+}
+
+
+      // FIXED: Adjusted plotting points to align flawlessly centered inside your large 750px width window bounds!
+      function renderSfdBmd(canvasId, span, maxV, maxM) {
+          let ctx = document.getElementById(canvasId).getContext('2d'); 
+          ctx.clearRect(0, 0, 750, 200);
+          ctx.font = "bold 11px Arial"; 
+          ctx.lineWidth = 2;
+          
+          // Plot boundaries
+          const startX = 140;
+          const endX = 660;
+          const midX = startX + (endX - startX) / 2;
+          
+          // SFD Render Block (Y-axis centered at 55px)
+          ctx.strokeStyle = "#333"; ctx.beginPath(); ctx.moveTo(startX, 55); ctx.lineTo(endX, 55); ctx.stroke();
+          ctx.strokeStyle = "#f44336"; ctx.fillStyle = "rgba(244, 67, 54, 0.08)";
+          ctx.beginPath(); ctx.moveTo(startX, 25); ctx.lineTo(endX, 85); ctx.lineTo(endX, 55); ctx.lineTo(startX, 55); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#333"; ctx.fillText("SFD (kN)", startX - 85, 58); ctx.fillText("+" + maxV.toFixed(1), startX, 18); ctx.fillText("-" + maxV.toFixed(1), endX - 45, 98);
+          
+          // BMD Render Block (Y-axis centered at 145px)
+          ctx.strokeStyle = "#333"; ctx.beginPath(); ctx.moveTo(startX, 145); ctx.lineTo(endX, 145); ctx.stroke();
+          ctx.strokeStyle = "#2196F3"; ctx.fillStyle = "rgba(33, 150, 243, 0.08)";
+          ctx.beginPath(); ctx.moveTo(startX, 145); ctx.quadraticCurveTo(midX, 185, endX, 145); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#333"; ctx.fillText("BMD (kNm)", startX - 90, 148); ctx.fillText(maxM.toFixed(1), midX - 15, 198);
+      }
+
+      function renderColumnSection(b, h, barDia) {
+          let ctx = document.getElementById('colCanvas').getContext('2d'); 
+          ctx.clearRect(0, 0, 200, 200);
+          
+          // Concrete Outer Framework Border Line Boundary Box
+          ctx.strokeStyle = "#0d233a"; ctx.lineWidth = 3; ctx.fillStyle = "#f5f5f5"; ctx.fillRect(40, 40, 120, 120); ctx.strokeRect(40, 40, 120, 120);
+          
+          // Internal Rebar Link Tie Stirrup Layer Line
+          ctx.strokeStyle = "#777"; ctx.lineWidth = 1.5; ctx.strokeRect(55, 55, 90, 90);
+          
+          // Core Longitudinal Reinforcement Corner Structural Circles
+          ctx.fillStyle = "#1565c0"; 
+          let radius = Math.max(5, barDia / 3); 
+          let positions = [[55, 55], [145, 55], [55, 145], [145, 145]];
+          positions.forEach(pos => { ctx.beginPath(); ctx.arc(pos[0], pos[1], radius, 0, 2 * Math.PI); ctx.fill(); });
+          
+          // Drawing Dimension Metric Overlay Text Markers
+          ctx.fillStyle = "#333"; ctx.font = "bold 11px Arial"; 
+          ctx.fillText(b + "mm", 85, 28); 
+          ctx.fillText(h + "mm", 168, 104);
+      }
+
+      
+  </script>
+</body>
+</html>
+

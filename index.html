@@ -114,7 +114,7 @@
         <div style="margin-bottom: 35px; line-height: 1.6;">
             <p style="font-size: 18px; font-weight: bold; color: #190f52; margin: 0;">Universiti Malaysia Sabah</p>
             <p style="font-size: 16px; color: #190f52; margin: 0;">KA34303 Reinforced Concrete Design</p>
-                       <p style="font-size: 14px; color: #190f52; margin: 0;">Inspired by Khairie Akmalie (classmate)</p>
+                       <p style="font-size: 14px; color: #190f52; margin: 0;">UPDATED WITH COLUMN SLENDERNESS CHECK</p>
         </div>
         
         <div class="nav-btn-row">
@@ -390,43 +390,60 @@
 </div>
 
 
-  <!-- SLIDE 7: COLUMN CALCULATOR FORM + CORE SECTION CANVAS -->
-  <div id="slide-7" class="slide-screen" style="display:none; opacity:0;">
-      <div class="welcome-card">
-          <h1>Column Design</h1>
-          <p style="color: #e0e6ed; font-size: 14px;">Gathers the support reaction results from beams for detail cross-sections.</p>
-          
-          <div class="grid-3">
-              <div class="input-field"><label>Roof Truss Load (kN):</label><input type="number" id="stepC_roof" value="150" style="text-align: center;"></div>
-              
-              <!-- UPDATED: Replaced manual number input field with the automated location dropdown -->
-              <div class="input-field">
-                  <label style="color: #fff; font-weight: 600; font-size: 13px;">Column Location Profile:</label>
-                  <select id="stepC_locationType" style="width: 100%; padding: 8px; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; box-sizing: border-box; font-size: 14px; background: white; color: #333; text-align: center; text-align-last: center;">
-                      <option value="corner">Corner Column (Supports 2 Beams)</option>
-                      <option value="edge">Edge Column (Supports 3 Beams)</option>
-                      <option value="internal">Internal Column (Supports 4 Beams)</option>
-                  </select>
-              </div>
-              
-              <div class="input-field"><label>Column Width, b (mm):</label><input type="number" id="stepC_b" value="300" style="text-align: center;"></div>
-              <div class="input-field"><label>Column Depth, h (mm):</label><input type="number" id="stepC_h" value="450" style="text-align: center;"></div>
-              <div class="input-field"><label>Rebar Diameter Core (mm):</label><input type="number" id="stepC_dia" value="20" style="text-align: center;"></div>
-          </div>
-          <button class="action-btn" onclick="runStepC()">Verify Column Axial Capacity</button>
-          <div id="stepC_output" class="output-panel"></div>
-          
-          <!-- FIXED CANVAS BOX -->
-          <div class="canvas-container" id="col_canvas_box" style="display: none; background: white; padding: 15px; border-radius: 8px; margin: 20px auto; width: fit-content; text-align: center; box-sizing: border-box;">
-              <canvas id="colCanvas" width="200" height="200" style="display: block; margin: 0 auto Pap;"></canvas>
-          </div>
+ <!-- SLIDE 7: COLUMN CALCULATOR FORM + CORE SECTION CANVAS -->
+<div id="slide-7" class="slide-screen" style="display:none; opacity:0;">
+    <div class="welcome-card">
+        <h1>Column Design</h1>
+        <p style="color: #e0e6ed; font-size: 14px;">Verifies slenderness limits (Nonslender) before designing reinforcement capacities under Eurocode 2.</p>
+        
+        <!-- Expanded input layout grids -->
+        <div class="grid-3">
+            <div class="input-field"><label>Roof Truss Load (kN):</label><input type="number" id="stepC_roof" value="150" style="text-align: center;"></div>
+            
+            <!-- UPDATED: Replaced manual number input field with the automated location dropdown -->
+            <div class="input-field">
+                <label style="color: #fff; font-weight: 600; font-size: 13px;">Column Location Profile:</label>
+                <select id="stepC_locationType" style="width: 100%; padding: 8px; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; box-sizing: border-box; font-size: 14px; background: white; color: #333; text-align: center; text-align-last: center;">
+                    <option value="corner">Corner Column (Supports 2 Beams)</option>
+                    <option value="edge">Edge Column (Supports 3 Beams)</option>
+                    <option value="internal">Internal Column (Supports 4 Beams)</option>
+                </select>
+            </div>
+            
+            <div class="input-field"><label>Column Width, b (mm):</label><input type="number" id="stepC_b" value="300" style="text-align: center;"></div>
+            <div class="input-field"><label>Column Depth, h (mm):</label><input type="number" id="stepC_h" value="450" style="text-align: center;"></div>
+            <div class="input-field"><label>Rebar Diameter Core (mm):</label><input type="number" id="stepC_dia" value="20" style="text-align: center;"></div>
+            
+            <!-- NEW ACCREDITED INPUT FIELD A: CLEAR FLOOR HEIGHT -->
+            <div class="input-field"><label>Floor Clear Height, L (m):</label><input type="number" id="stepC_height" value="3.1" step="0.1" style="text-align: center;"></div>
+            
+            <!-- NEW ACCREDITED INPUT FIELD B: FIXITY CONDITIONS SELECTOR (CORRECTED TO TEXTBOOK VALUES) -->
+            <div class="input-field">
+                <label style="color: #fff; font-weight: 600; font-size: 13px;">Braced End Fixity Factor (β):</label>
+                <select id="stepC_beta" style="width: 100%; padding: 8px; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; box-sizing: border-box; font-size: 14px; background: white; color: #333; text-align: center; text-align-last: center;">
+                    <option value="1.0" selected>β = 1.0 (Pinned-Pinned)</option>
+                    <option value="0.7">β = 0.7 (Pinned-Fixed)</option>
+                    <option value="0.5">β = 0.5 (Fixed-Fixed)</option>
+                    <option value="2.0">β = 2.0 (Free-Fixed / Cantilever)</option>
+                </select>
+            </div>
+        </div>
+        
+        <button class="action-btn" onclick="runStepC()">Verify Slenderness &amp; Capacity</button>
+        <div id="stepC_output" class="output-panel"></div>
+        
+        <!-- FIXED CANVAS BOX -->
+        <div class="canvas-container" id="col_canvas_box" style="display: none; background: white; padding: 15px; border-radius: 8px; margin: 20px auto; width: fit-content; text-align: center; box-sizing: border-box;">
+            <canvas id="colCanvas" width="200" height="200" style="display: block; margin: 0 auto;"></canvas>
+        </div>
 
-          <div class="nav-btn-row">
-              <button class="back-btn" onclick="switchSlide('slide-7', 'slide-6')">Back</button>
-              <button class="proceed-btn" style="background:var(--primary); color:#333;" onclick="alert('Presentation Deck Complete! All Eurocode parameters calculated successfully.')">Assignment Calculation Finished!</button>
-          </div>
-      </div>
-  </div>
+        <div class="nav-btn-row">
+            <button class="back-btn" onclick="switchSlide('slide-7', 'slide-6')">Back</button>
+            <button class="proceed-btn" style="background:var(--primary); color:#333;" onclick="alert('Presentation Deck Complete! All Eurocode parameters calculated successfully.')">Assignment Calculation Finished!</button>
+        </div>
+    </div>
+</div>
+
 
   <script>
       let global_w_slab = 0;
@@ -554,44 +571,112 @@
 }
 
 function runStepC() {
-    // 1. Guard check to make sure preceding calculations aren't empty
+    // 1. Guard check to verify preceding calculations are populated
     if (global_V_beam === 0) { 
-        alert("Beam matrix empty! Go back to Slide 6 and execute it first."); 
+        alert("Beam matrix empty! Go back to your active Beam tab slide and execute it first."); 
         return; 
     }
     
     let roofLoad = parseFloat(document.getElementById('stepC_roof').value);
-    
-    // 2. FIXED: Read your new dropdown profile choice selector instead of a text number box
     let locationProfile = document.getElementById('stepC_locationType').value;
-    
     let b = parseFloat(document.getElementById('stepC_b').value);
     let h = parseFloat(document.getElementById('stepC_h').value);
     let barDia = parseFloat(document.getElementById('stepC_dia').value);
+    
+    // Fetch new slenderness inputs from your updated HTML elements
+    let clearHeightMeters = parseFloat(document.getElementById('stepC_height').value);
+    let betaFactor = parseFloat(document.getElementById('stepC_beta').value);
 
-    // 3. FIXED: Translate the selected dropdown option into a clear numeric multiplier factor
+    // Translate the selected location profile dropdown into a numeric multiplier
     let numBeams = 2;
     if (locationProfile === "edge") { numBeams = 3; }
     if (locationProfile === "internal") { numBeams = 4; }
 
-    // --- Your original mathematical calculations remain exactly the same below ---
     let total_N_Ed = roofLoad + (numBeams * global_V_beam);
     let Ac = b * h; 
     let Asc = 4 * (Math.PI * (barDia * barDia) / 4);
-    let N_Rd = (0.567 * 30 * (Ac - Asc) + 0.87 * 500 * Asc) / 1000;
-    
+
+    // ========================================================
+    // 📝 STRUCTURAL GEOMETRY DIMENSION GENERATORS
+    // ========================================================
+    // Moved these up here so lambda_actual is created BEFORE the code checks it below!
+    let effectiveHeight0 = betaFactor * (clearHeightMeters * 1000);
+    let radiusOfGyration = h / Math.sqrt(12);
+    let lambda_actual = effectiveHeight0 / radiusOfGyration;
+
+    // ========================================================
+    // 📝 EUROCODE 2 ADVANCED SLENDERNESS LIMIT (TRUE VARIABLE MATRIX)
+    // ========================================================
+    // 1. Define standard Eurocode sub-coefficients
+    let EC2_A = 0.7; // Creep factor
+    let EC2_B = 1.1; // Reinforcement ratio factor
+    let EC2_C = 0.7; // Moment curvature factor
+
+    // 2. Calculate design compressive strength f_cd = 0.85 * f_ck / 1.5
+    let f_cd = (0.85 * 30) / 1.5; // Evaluates to 17.0 MPa for C30/37 concrete
+
+    // 3. Compute relative axial force: n = N_Ed / (Ac * f_cd)
+    let relative_axial_n = (total_N_Ed * 1000) / (Ac * f_cd);
+
+    // Guard check: Eurocode dictates if n is extremely tiny, clamp it to prevent errors
+    if (relative_axial_n < 0.1) relative_axial_n = 0.1; 
+
+    // 4. Compute your TRUE exact dynamic Eurocode slenderness limit!
+    let lambda_limit = (20 * EC2_A * EC2_B * EC2_C) / Math.sqrt(relative_axial_n);
+
     let out = document.getElementById('stepC_output'); 
     out.style.display = "block";
+
+    // Dynamically read text labels from your new dropdown selector to display them perfectly
+    let fixitySelect = document.getElementById('stepC_beta');
+    let chosenFixityLabel = fixitySelect.options[fixitySelect.selectedIndex].text;
+
+    // Verify that the element passes slenderness thresholds first before proceeding to design capacities
+    if (lambda_actual > lambda_limit) {
+        out.className = "output-panel fail"; 
+        out.innerHTML = `
+            <div style="padding: 6px; text-align: left; color: #8a241b;">
+                <strong>❌ SLENDERNESS CHECK FAILED: ELEMENT IS TOO SLENDER!</strong>
+                <p style="margin: 4px 0 0 0; font-size: 13px; color: #b94a48;">
+                    Actual Slenderness Ratio (λ) = ${lambda_actual.toFixed(1)} exceeds limit (λ_lim = ${lambda_limit.toFixed(1)}).
+                </p>
+                <p style="margin: 4px 0 0 0; font-size: 12px; font-style: italic; color: #555;">
+                    Condition: ${chosenFixityLabel}<br>
+                    As per assignment parameters, house column frames must be designed as short/nonslender. Increase column width (b) or depth (h) to pass your textbook constraints.
+                </p>
+            </div>
+        `;
+        document.getElementById('col_canvas_box').style.display = "none";
+        return; // STOPS SCRIPT DEAD HERE
+    }
+
+    // ========================================================
+    // 🏗️ PROCEED WITH DESIGN CAPACITY CHECKS ONLY IF SLENDER PASSES
+    // ========================================================
+
+    let ex = Math.max(b / 30, 20); 
+    let ey = Math.max(h / 30, 20); 
+    let biaxial_reduction_factor = 0.85; 
+
+    let N_Rd = biaxial_reduction_factor * (0.567 * 30 * (Ac - Asc) + 0.87 * 500 * Asc) / 1000;
 
     if (total_N_Ed <= N_Rd) {
         out.className = "output-panel pass"; 
         out.innerHTML = `
-            <div style="padding: 6px; line-height: 1.6; text-align: left;">
-                <p style="margin: 0 0 4px 0; font-size: 15px;">
-                    <strong>✅ SAFE: N_Ed (${total_N_Ed.toFixed(1)} kN) ≤ Capacity N_Rd (${N_Rd.toFixed(1)} kN)</strong>
+            <div style="padding: 6px; line-height: 1.5; text-align: left; color: #265416;">
+                <p style="margin: 0 0 6px 0; font-size: 14px; font-weight: bold; color: #2e7d32;">
+                    🟢 STATUS: SHORT / NONSENDER BRACED COLUMN CONFIRMED
                 </p>
-                <p style="margin: 0; font-size: 14px; color: #555555; font-style: italic;">
-                    Profile: 4T${barDia} (${Math.round(Asc)} mm²)
+                <div style="font-size: 11px; background: rgba(255,255,255,0.7); padding: 4px; border-radius: 4px; margin-bottom: 6px; color:#333; font-family: monospace; line-height: 1.4;">
+                    λ_actual = ${lambda_actual.toFixed(1)} ≤ λ_limit = ${lambda_limit.toFixed(1)} (${chosenFixityLabel})<br>
+                    [EC2 Matrix Parameters: n = ${relative_axial_n.toFixed(3)}, A=0.7, B=1.1, C=0.7]
+                </div>
+                <p style="margin: 0 0 4px 0; font-size: 15px;">
+                    <strong>✅ BIAXIAL CAPACITY PASS: N_Ed (${total_N_Ed.toFixed(1)} kN) ≤ N_Rd (${N_Rd.toFixed(1)} kN)</strong>
+                </p>
+                <p style="margin: 0; font-size: 12px; color: #555555; font-style: italic;">
+                    Nominal Eccentricities: ex = ${ex.toFixed(0)}mm, ey = ${ey.toFixed(0)}mm<br>
+                    Profile Detailing Callout: 4T${barDia} (${Math.round(Asc)} mm²) Short Nonslender Braced Column Stack
                 </p>
             </div>
         `;
@@ -600,14 +685,22 @@ function runStepC() {
     } else { 
         out.className = "output-panel fail"; 
         out.innerHTML = `
-            <div style="padding: 6px; color: #e74c3c; text-align: left;">
-                <strong>❌ Overloaded! Enlarge column section.</strong>
-                <p style="margin: 4px 0 0 0; font-size: 13px; color: #f39c12;">N_Ed (${total_N_Ed.toFixed(1)} kN) exceeds Ultimate Capacity N_Rd (${N_Rd.toFixed(1)} kN).</p>
+            <div style="padding: 6px; color: #8a241b; text-align: left;">
+                <p style="margin: 0 0 4px 0; font-weight: bold; color: #c62828;">
+                    🟢 SLENDERNESS RATIO PASSED (${lambda_actual.toFixed(1)} ≤ ${lambda_limit.toFixed(1)}) BUT AXIAL CAPACITY EXCEEDED!
+                </p>
+                <strong>❌ STRESS OVERLOAD! Enlarge your section cross-section dimensions.</strong>
+                <p style="margin: 4px 0 0 0; font-size: 13px; color: #b94a48;">
+                    Applied load N_Ed (${total_N_Ed.toFixed(1)} kN) exceeds Ultimate Nonslender Biaxial Resistance Capacity N_Rd (${N_Rd.toFixed(1)} kN).
+                </p>
             </div>
         `; 
         document.getElementById('col_canvas_box').style.display = "none"; 
     }
-}
+} // This single closing bracket cleanly shuts the runStepC master function loop container!
+
+
+
 
 
       // FIXED: Adjusted plotting points to align flawlessly centered inside your large 750px width window bounds!

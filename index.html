@@ -114,7 +114,7 @@
         <div style="margin-bottom: 35px; line-height: 1.6;">
             <p style="font-size: 18px; font-weight: bold; color: #190f52; margin: 0;">Universiti Malaysia Sabah</p>
             <p style="font-size: 16px; color: #190f52; margin: 0;">KA34303 Reinforced Concrete Design</p>
-                       <p style="font-size: 14px; color: #190f52; margin: 0;">UPDATED WITH COLUMN SLENDERNESS CHECK</p>
+                       <p style="font-size: 14px; color: #190f52; margin: 0;">UPDATED BASED ON UTM EXCEL</p>
         </div>
         
         <div class="nav-btn-row">
@@ -253,59 +253,113 @@
 
 <!-- SLIDE 5: SLAB CALCULATOR FORM -->
 <div id="slide-5" class="slide-screen" style="display:none; opacity:0;">
-    <!-- Expanded max-width slightly for clean side-by-side inputs -->
-    <div class="welcome-card" style="max-width: 950px; width: 95%; margin: 0 auto;">
-        <h1>Slab Analysis</h1>
-        
-        <!-- Enhanced descriptive text with structured design parameters -->
-        <p style="color: #e0e6ed; font-size: 15px; max-width: 700px; margin: 0 auto 25px auto; line-height: 1.5;">
-            Using <strong style="color: #fff;">Eurocode 2</strong> parameters: <span style="font-family: 'Courier New', Courier, monospace; background: rgba(0,0,0,0.2); padding: 2px 6px; border-radius: 4px;">wEd = 1.35 Gk + 1.5 Qk</span>.
+    <div class="welcome-card" style="max-width: 980px; width: 95%; margin: 0 auto;">
+        <h1>Slab Analysis &amp; Design (Eurocode 2)</h1>
+        <p style="color: #e0e6ed; font-size: 14px; margin: 0 auto 20px auto;">
+            Complete Eurocode 2 &amp; BS 8110 Table 3.14/3.15 Slab Design Sheet
         </p>
-        
-        <!-- Input Form Row Container -->
-        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 25px; width: 100%; box-sizing: border-box;">
-            
-            <!-- INPUT 1: SLAB THICKNESS -->
-            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); text-align: left; box-sizing: border-box;">
-                <label for="stepA_h" style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 8px;">Slab Thickness (mm):</label>
-                <input type="number" id="stepA_h" value="150" step="5" min="50" max="500" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: #fff; font-size: 16px; font-weight: bold; text-align: center; box-sizing: border-box;">
-            </div>
-            
-            <!-- INPUT 2: FLOOR FINISHES -->
-            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); text-align: left; box-sizing: border-box;">
-                <label for="stepA_finishes" style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 8px;">Finishes &amp; Tiles (kN/m²):</label>
-                <input type="number" id="stepA_finishes" value="1.2" step="0.1" min="0" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: #fff; font-size: 16px; font-weight: bold; text-align: center; box-sizing: border-box;">
-            </div>
-            
-            <!-- INPUT 3: LIVE LOAD -->
-            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); text-align: left; box-sizing: border-box;">
-                <label for="stepA_qk" style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 8px;">Residential Live Load (kN/m²):</label>
-                <input type="number" id="stepA_qk" value="2.0" step="0.5" min="0" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: #fff; font-size: 16px; font-weight: bold; text-align: center; box-sizing: border-box;">
-            </div>
-            
-        </div> <!-- Closes Row 1 -->
 
-        <!-- SECOND ROW CONTAINER: GEOMETRY SPANS (Creates the row directly below) -->
-        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 25px; width: 100%; box-sizing: border-box;">
-
-            <!-- INPUT 4: LONGER SPAN Ly -->
-
-            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); text-align: left; box-sizing: border-box;">
-                <label for="stepA_Ly" style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 8px;">Longer Span, Ly (m):</label>
-                <input type="number" id="stepA_Ly" value="6.0" step="0.1" min="0.1" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: #fff; font-size: 16px; font-weight: bold; text-align: center; box-sizing: border-box;">
+        <!-- ==================== 1. SPECIFICATION ==================== -->
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.3); text-align: left; margin: 15px 0 12px 0; padding-bottom: 4px; font-weight: bold; letter-spacing: 1px; color: var(--black); font-size: 14px;">
+            1. SPECIFICATION (GEOMETRY, MATERIALS &amp; COVER)
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px;">
+            <div style="flex: 1; min-width: 160px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepA_h">Slab Thickness, h (mm):</label>
+                <input type="number" id="stepA_h" value="150" step="5" min="50" style="text-align: center; font-weight: bold;">
             </div>
-
-            <!-- INPUT 5: SHORTER SPAN Lx -->
-            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); text-align: left; box-sizing: border-box;">
-                <label for="stepA_Lx" style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 8px;">Shorter Span, Lx (m):</label>
-                <input type="number" id="stepA_Lx" value="4.5" step="0.1" min="0.1" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.2); color: #fff; font-size: 16px; font-weight: bold; text-align: center; box-sizing: border-box;">
+            <div style="flex: 1; min-width: 160px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepA_fck">Concrete fck (MPa):</label>
+                <input type="number" id="stepA_fck" value="30" step="5" min="20" max="50" style="text-align: center; font-weight: bold;">
             </div>
+            <div style="flex: 1; min-width: 160px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepA_barDia">Main Bar Dia, &phi; (mm):</label>
+                <input type="number" id="stepA_barDia" value="12" step="2" min="8" max="25" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1; min-width: 160px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepA_cdur">Durability cmin,dur (mm):</label>
+                <input type="number" id="stepA_cdur" value="20" step="5" min="10" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1; min-width: 160px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepA_axis">Fire Axis Dist, a (mm):</label>
+                <input type="number" id="stepA_axis" value="20" step="5" min="10" style="text-align: center; font-weight: bold;">
+            </div>
+        </div>
+
+        <!-- ==================== 2. ANALYSIS ==================== -->
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.3); text-align: left; margin: 15px 0 12px 0; padding-bottom: 4px; font-weight: bold; letter-spacing: 1px; color: var(--black); font-size: 14px;">
+            2. ANALYSIS (SPANS &amp; DESIGN ACTIONS)
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px;">
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepA_Ly">Longer Span, Ly (m):</label>
+                <input type="number" id="stepA_Ly" value="7.32" step="0.01" min="0.1" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepA_Lx">Shorter Span, Lx (m):</label>
+                <input type="number" id="stepA_Lx" value="4.88" step="0.01" min="0.1" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepA_finishes">Finishes &amp; Tiles (kN/m²):</label>
+                <input type="number" id="stepA_finishes" value="1.2" step="0.1" min="0" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepA_qk">Live Load, qk (kN/m²):</label>
+                <input type="number" id="stepA_qk" value="1.5" step="0.5" min="0" style="text-align: center; font-weight: bold;">
+            </div>
+        </div>
+
+        <!-- ==================== 3. BENDING, 4. SHEAR & 5. DEFLECTION ==================== -->
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;">
             
+            <!-- 3. BENDING -->
+            <div style="flex: 2; min-width: 280px; background: rgba(255,255,255,0.04); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);">
+                <div style="border-bottom: 1px solid rgba(255,255,255,0.25); text-align: left; margin-bottom: 10px; padding-bottom: 4px; font-weight: bold; letter-spacing: 1px; color: var(--black); font-size: 13px;">
+                    3. BENDING (As, As,min, As,max)
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <div style="flex: 1; text-align: left;">
+                        <label for="stepA_betaX">Short Span &beta;sx:</label>
+                        <input type="number" id="stepA_betaX" value="0.063" step="0.001" min="0.01" max="0.2" style="text-align: center; font-weight: bold;">
+                    </div>
+                    <div style="flex: 1; text-align: left;">
+                        <label for="stepA_betaY">Long Span &beta;sy:</label>
+                        <input type="number" id="stepA_betaY" value="0.044" step="0.001" min="0" max="0.2" style="text-align: center; font-weight: bold;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. SHEAR -->
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.04); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);">
+                <div style="border-bottom: 1px solid rgba(255,255,255,0.25); text-align: left; margin-bottom: 10px; padding-bottom: 4px; font-weight: bold; letter-spacing: 1px; color: var(--black); font-size: 13px;">
+                    4. SHEAR
+                </div>
+                <div style="text-align: left;">
+                    <label for="stepA_betaV">Shear Coeff &beta;vx (or 0.50):</label>
+                    <input type="number" id="stepA_betaV" value="0.50" step="0.01" min="0.1" max="0.6" style="text-align: center; font-weight: bold;">
+                </div>
+            </div>
+
+            <!-- 5. DEFLECTION -->
+            <div style="flex: 1.5; min-width: 220px; background: rgba(255,255,255,0.04); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);">
+                <div style="border-bottom: 1px solid rgba(255,255,255,0.25); text-align: left; margin-bottom: 10px; padding-bottom: 4px; font-weight: bold; letter-spacing: 1px; color: var(--black); font-size: 13px;">
+                    5. DEFLECTION
+                </div>
+                <div style="text-align: left;">
+                    <label for="stepA_support">Support Condition (K):</label>
+                    <select id="stepA_support" style="text-align: center; font-weight: bold;">
+                        <option value="end_span" selected>End Span / 3 Edges Disc. (K=1.3)</option>
+                        <option value="simply_supp">Simply Supported (K=1.0)</option>
+                        <option value="interior_span">Interior / Continuous (K=1.5)</option>
+                    </select>
+                </div>
+            </div>
+
         </div>
         
         <!-- Action Trigger Button -->
-        <button class="action-btn" onclick="runStepA()" style="padding: 12px 24px; font-size: 16px; font-weight: bold; cursor: pointer; margin-bottom: 20px;">
-            Calculate Ultimate Design Loading, wEd
+        <button class="action-btn" onclick="runStepA()" style="padding: 12px 24px; font-size: 16px; font-weight: bold; margin-bottom: 15px;">
+            Run Complete Slab Verification Checks
         </button>
         
         <!-- Calculated Output Dashboard Area -->
@@ -322,62 +376,105 @@
 
 <!-- SLIDE 6: BEAM CALCULATOR FORM + SFD/BMD CANVAS -->
 <div id="slide-6" class="slide-screen" style="display:none; opacity:0;">
-    <div class="welcome-card" style="max-width: 950px; width: 95%; margin: 0 auto;">
-        <h1>Beam Analysis, BMD &amp; SFD</h1>
-        <p style="color: #e0e6ed; font-size: 14px; margin-bottom: 25px;">Combines slab actions with wall weights to check main rebars.</p>
-        
-        <div class="grid-3" style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px;">
-            <!-- INPUT 1: BEAM SPAN -->
-            <div class="input-field" style="flex: 1; min-width: 250px; text-align: left;">
-                <label style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 6px;">AutoCAD Beam Span, L (m):</label>
-                <input type="number" id="stepB_L" value="4.5" style="width: 100%; padding: 10px; border-radius: 6px; text-align: center; box-sizing: border-box;">
-            </div>
-            
-            <!-- INPUT 2: TRIBUTARY WIDTH -->
-            <div class="input-field" style="flex: 1; min-width: 250px; text-align: left;">
-                <label style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 6px;">Tributary Room Width (m):</label>
-                <input type="number" id="stepB_trib" value="3.5" style="width: 100%; padding: 10px; border-radius: 6px; text-align: center; box-sizing: border-box;">
-            </div>
-            
-           <!-- INPUT 3: UPDATED AUTOMATIC READ-ONLY ELEMENT -->
-<div class="input-field" style="flex: 1; min-width: 250px; text-align: left;">
-    <label style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 6px;">Slab Distribution Profile:</label>
-    
-    <!-- Clean, non-editable visual display tracking element -->
-    <input type="text" id="stepB_type_display" value="Auto-Calculated From Ly/Lx" disabled style="width: 100%; padding: 10px; border-radius: 6px; text-align: center; background: rgba(255,255,255,0.15); color: #ffffff; font-weight: bold; border: 1px solid rgba(255,255,255,0.3); cursor: not-allowed; box-sizing: border-box;">
-    
-    <!-- Hidden input element so your existing runStepB() code continues to work perfectly without breaking -->
-    <input type="hidden" id="stepB_type" value="twoWay">
-</div>
+    <div class="welcome-card" style="max-width: 980px; width: 95%; margin: 0 auto;">
+        <h1>Beam Analysis &amp; Design (Eurocode 2)</h1>
+        <p style="color: #e0e6ed; font-size: 14px; margin: 0 auto 20px auto;">
+            Complete Eurocode 2 Beam Design Sheet, BMD &amp; SFD
+        </p>
 
-            
-            <!-- INPUT 4: BRICK WALL HEIGHT -->
-            <div class="input-field" style="flex: 1; min-width: 250px; text-align: left;">
-                <label style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 6px;">Brick Wall Height on Beam (m):</label>
-                <input type="number" id="stepB_wallH" value="3.0" style="width: 100%; padding: 10px; border-radius: 6px; text-align: center; box-sizing: border-box;">
+        <!-- ==================== 1. SPECIFICATION ==================== -->
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.3); text-align: left; margin: 15px 0 12px 0; padding-bottom: 4px; font-weight: bold; letter-spacing: 1px; color: #000000; font-size: 14px;">
+            1. SPECIFICATION (BEAM DIMENSIONS &amp; MATERIALS)
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px;">
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepB_b">Beam Width, b (mm):</label>
+                <input type="number" id="stepB_b" value="250" step="25" min="150" style="text-align: center; font-weight: bold;">
             </div>
-            
-            <!-- INPUT 5: BEAM WIDTH -->
-            <div class="input-field" style="flex: 1; min-width: 250px; text-align: left;">
-                <label style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 6px;">Beam Width, b (mm):</label>
-                <input type="number" id="stepB_b" value="250" style="width: 100%; padding: 10px; border-radius: 6px; text-align: center; box-sizing: border-box;">
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepB_d">Effective Depth, d (mm):</label>
+                <input type="number" id="stepB_d" value="400" step="10" min="150" style="text-align: center; font-weight: bold;">
             </div>
-            
-            <!-- INPUT 6: EFFECTIVE DEPTH -->
-            <div class="input-field" style="flex: 1; min-width: 250px; text-align: left;">
-                <label style="display: block; font-size: 13px; font-weight: 600; color: #e0e6ed; margin-bottom: 6px;">Effective Depth, d (mm):</label>
-                <input type="number" id="stepB_d" value="400" style="width: 100%; padding: 10px; border-radius: 6px; text-align: center; box-sizing: border-box;">
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepB_fck">Concrete fck (MPa):</label>
+                <input type="number" id="stepB_fck" value="30" step="5" min="20" max="50" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepB_dprime">Top Cover, d' (mm):</label>
+                <input type="number" id="stepB_dprime" value="40" step="5" min="25" max="80" style="text-align: center; font-weight: bold;">
             </div>
         </div>
+
+        <!-- ==================== 2. ANALYSIS ==================== -->
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.3); text-align: left; margin: 15px 0 12px 0; padding-bottom: 4px; font-weight: bold; letter-spacing: 1px; color: #000000; font-size: 14px;">
+            2. ANALYSIS (SPAN, TRIBUTARY SLAB &amp; WALL LOADS)
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px;">
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepB_L">Beam Span, L (m):</label>
+                <input type="number" id="stepB_L" value="4.88" step="0.01" min="0.5" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepB_trib">Slab Load Width, Lx (m):</label>
+                <input type="number" id="stepB_trib" value="4.88" step="0.01" min="0" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepB_wallH">Brick Wall Height (m):</label>
+                <input type="number" id="stepB_wallH" value="3.0" step="0.1" min="0" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1.2; min-width: 210px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label>Slab Profile (Auto from Slide 5):</label>
+                <input type="text" id="stepB_type_display" value="Auto-Calculated From Ly/Lx" disabled style="width: 100%; padding: 8px; border-radius: 6px; text-align: center; background: rgba(255,255,255,0.15); color: #ffffff; font-weight: bold; border: 1px solid rgba(255,255,255,0.3); cursor: not-allowed; box-sizing: border-box;">
+                <input type="hidden" id="stepB_type" value="twoWay">
+            </div>
+        </div>
+
+        <!-- ==================== 3. BENDING, 4. SHEAR & 5. DEFLECTION ==================== -->
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;">
+            
+            <!-- 3. BENDING -->
+            <div style="flex: 1.3; min-width: 220px; background: rgba(255,255,255,0.04); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); text-align: left;">
+                <div style="border-bottom: 1px solid rgba(255,255,255,0.25); margin-bottom: 8px; padding-bottom: 4px; font-weight: bold; letter-spacing: 1px; color: #000000; font-size: 13px;">
+                    3. BENDING (SINGLY / DOUBLY)
+                </div>
+                <p style="margin: 0; font-size: 12px; color: #e0e6ed; line-height: 1.4;">
+                    Auto-checks <strong>K &le; 0.167</strong> (Singly vs Doubly), computes <strong>As1, As2, As,min, As,max</strong>.
+                </p>
+            </div>
+
+            <!-- 4. SHEAR -->
+            <div style="flex: 1.3; min-width: 220px; background: rgba(255,255,255,0.04); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); text-align: left;">
+                <div style="border-bottom: 1px solid rgba(255,255,255,0.25); margin-bottom: 8px; padding-bottom: 4px; font-weight: bold; letter-spacing: 1px; color: #000000; font-size: 13px;">
+                    4. SHEAR (STRUT &amp; LINKS)
+                </div>
+                <p style="margin: 0; font-size: 12px; color: #e0e6ed; line-height: 1.4;">
+                    Auto-checks <strong>VRd,max (22&deg; &amp; 45&deg;)</strong>, strut angle <strong>&theta;</strong>, and required links <strong>Asw/s</strong>.
+                </p>
+            </div>
+
+            <!-- 5. DEFLECTION -->
+            <div style="flex: 1.5; min-width: 240px; background: rgba(255,255,255,0.04); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); text-align: left;">
+                <div style="border-bottom: 1px solid rgba(255,255,255,0.25); margin-bottom: 8px; padding-bottom: 4px; font-weight: bold; letter-spacing: 1px; color: #000000; font-size: 13px;">
+                    5. DEFLECTION (EC2 EQ. 7.16)
+                </div>
+                <label for="stepB_support" style="font-size: 12px;">Support Condition (K):</label>
+                <select id="stepB_support" style="text-align: center; font-weight: bold; font-size: 13px;">
+                    <option value="simply_supp" selected>Simply Supported (K = 1.0)</option>
+                    <option value="end_span">End Span Continuous (K = 1.3)</option>
+                    <option value="interior_span">Interior Span Continuous (K = 1.5)</option>
+                </select>
+            </div>
+
+        </div>
         
-        <button class="action-btn" onclick="runStepB()" style="padding: 12px 24px; font-size: 15px; font-weight: bold; margin-bottom: 20px;">
-            Calculate Loads, Generate BMD &amp; SFD
+        <button class="action-btn" onclick="runStepB()" style="padding: 12px 24px; font-size: 15px; font-weight: bold; margin-bottom: 15px;">
+            Run Complete Beam Checks, BMD &amp; SFD
         </button>
         
         <!-- Output Panel -->
         <div id="stepB_output" class="output-panel" style="text-align: left; line-height: 1.6;"></div>
         
-        <!-- FIXED CANVAS BOX (Removed !important so standard .style.display='flex' can open it) -->
+        <!-- Canvas Box -->
         <div class="canvas-container" id="beam_canvas_box" style="display: none; background: white; padding: 15px; border-radius: 8px; margin: 20px auto; max-width: 100%; box-sizing: border-box; justify-content: center;">
             <canvas id="beamCanvas" width="750" height="200" style="max-width: 100%; height: auto;"></canvas>
         </div>
@@ -389,47 +486,70 @@
     </div>
 </div>
 
-
- <!-- SLIDE 7: COLUMN CALCULATOR FORM + CORE SECTION CANVAS -->
+<!-- SLIDE 7: COLUMN CALCULATOR FORM + CORE SECTION CANVAS -->
 <div id="slide-7" class="slide-screen" style="display:none; opacity:0;">
-    <div class="welcome-card">
-        <h1>Column Design</h1>
-        <p style="color: #e0e6ed; font-size: 14px;">Verifies slenderness limits (Nonslender) before designing reinforcement capacities under Eurocode 2.</p>
-        
-        <!-- Expanded input layout grids -->
-        <div class="grid-3">
-            <div class="input-field"><label>Roof Truss Load (kN):</label><input type="number" id="stepC_roof" value="150" style="text-align: center;"></div>
-            
-            <!-- UPDATED: Replaced manual number input field with the automated location dropdown -->
-            <div class="input-field">
-                <label style="color: #fff; font-weight: 600; font-size: 13px;">Column Location Profile:</label>
-                <select id="stepC_locationType" style="width: 100%; padding: 8px; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; box-sizing: border-box; font-size: 14px; background: white; color: #333; text-align: center; text-align-last: center;">
+    <div class="welcome-card" style="max-width: 980px; width: 95%; margin: 0 auto;">
+        <h1>Column Analysis &amp; Design (Eurocode 2)</h1>
+        <p style="color: #e0e6ed; font-size: 14px; margin: 0 auto 20px auto;">
+            Verifies slenderness limits (Nonslender) before designing axial and bending resistance capacities under Eurocode 2.
+        </p>
+
+        <!-- ==================== 1. SPECIFICATION ==================== -->
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.3); text-align: left; margin: 15px 0 12px 0; padding-bottom: 4px; font-weight: bold; letter-spacing: 1px; color: #000000; font-size: 14px;">
+            1. SPECIFICATION (COLUMN DIMENSIONS &amp; REINFORCEMENT)
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px;">
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepC_b">Column Width, b (mm):</label>
+                <input type="number" id="stepC_b" value="300" step="25" min="150" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepC_h">Column Depth, h (mm):</label>
+                <input type="number" id="stepC_h" value="450" step="25" min="150" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepC_dia">Rebar Diameter Core (mm):</label>
+                <input type="number" id="stepC_dia" value="20" step="4" min="12" max="40" style="text-align: center; font-weight: bold;">
+            </div>
+        </div>
+
+        <!-- ==================== 2. AXIAL LOADING & SLENDERNESS ==================== -->
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.3); text-align: left; margin: 15px 0 12px 0; padding-bottom: 4px; font-weight: bold; letter-spacing: 1px; color: #000000; font-size: 14px;">
+            2. AXIAL LOADING &amp; SLENDERNESS PARAMETERS
+        </div>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;">
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepC_roof">Roof Truss Load (kN):</label>
+                <input type="number" id="stepC_roof" value="150" step="5" min="0" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1.4; min-width: 245px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepC_locationType">Column Location Profile:</label>
+                <select id="stepC_locationType" style="text-align: center; text-align-last: center; font-weight: bold;">
                     <option value="corner">Corner Column (Supports 2 Beams)</option>
                     <option value="edge">Edge Column (Supports 3 Beams)</option>
                     <option value="internal">Internal Column (Supports 4 Beams)</option>
                 </select>
             </div>
-            
-            <div class="input-field"><label>Column Width, b (mm):</label><input type="number" id="stepC_b" value="300" style="text-align: center;"></div>
-            <div class="input-field"><label>Column Depth, h (mm):</label><input type="number" id="stepC_h" value="450" style="text-align: center;"></div>
-            <div class="input-field"><label>Rebar Diameter Core (mm):</label><input type="number" id="stepC_dia" value="20" style="text-align: center;"></div>
-            
-            <!-- NEW ACCREDITED INPUT FIELD A: CLEAR FLOOR HEIGHT -->
-            <div class="input-field"><label>Floor Clear Height, L (m):</label><input type="number" id="stepC_height" value="3.1" step="0.1" style="text-align: center;"></div>
-            
-            <!-- NEW ACCREDITED INPUT FIELD B: FIXITY CONDITIONS SELECTOR (CORRECTED TO TEXTBOOK VALUES) -->
-            <div class="input-field">
-                <label style="color: #fff; font-weight: 600; font-size: 13px;">Braced End Fixity Factor (β):</label>
-                <select id="stepC_beta" style="width: 100%; padding: 8px; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; box-sizing: border-box; font-size: 14px; background: white; color: #333; text-align: center; text-align-last: center;">
-                    <option value="1.0" selected>β = 1.0 (Pinned-Pinned)</option>
-                    <option value="0.7">β = 0.7 (Pinned-Fixed)</option>
-                    <option value="0.5">β = 0.5 (Fixed-Fixed)</option>
-                    <option value="2.0">β = 2.0 (Free-Fixed / Cantilever)</option>
+
+            <div style="flex: 1; min-width: 180px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepC_height">Floor Clear Height, L (m):</label>
+                <input type="number" id="stepC_height" value="3.1" step="0.1" min="1.0" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1.3; min-width: 210px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepC_beta">Braced End Fixity Factor (&beta;):</label>
+                <select id="stepC_beta" style="text-align: center; text-align-last: center; font-weight: bold;">
+                    <option value="1.0" selected>&beta; = 1.0 (Pinned-Pinned)</option>
+                    <option value="0.7">&beta; = 0.7 (Pinned-Fixed)</option>
+                    <option value="0.5">&beta; = 0.5 (Fixed-Fixed)</option>
+                    <option value="2.0">&beta; = 2.0 (Free-Fixed / Cantilever)</option>
                 </select>
             </div>
         </div>
         
-        <button class="action-btn" onclick="runStepC()">Verify Slenderness &amp; Capacity</button>
+        <button class="action-btn" onclick="runStepC()" style="padding: 12px 24px; font-size: 15px; font-weight: bold; margin-bottom: 15px;">
+            Verify Slenderness &amp; Capacity
+        </button>
+        
         <div id="stepC_output" class="output-panel"></div>
         
         <!-- FIXED CANVAS BOX -->
@@ -462,106 +582,264 @@
       }
 
 
-      function runStepA() {
+function runStepA() {
+    // Read 1. Specification Inputs
     let h = parseFloat(document.getElementById('stepA_h').value);
-    let finishes = parseFloat(document.getElementById('stepA_finishes').value);
-    let qk = parseFloat(document.getElementById('stepA_qk').value);
-    
-    // Extract the new dimensional span values from Slide 5
+    let fck = parseFloat(document.getElementById('stepA_fck').value) || 30;
+    let barDia = parseFloat(document.getElementById('stepA_barDia').value);
+    let c_min_dur = parseFloat(document.getElementById('stepA_cdur').value);
+    let axis_a = parseFloat(document.getElementById('stepA_axis').value);
+
+    // Read 2. Analysis Inputs
     let ly = parseFloat(document.getElementById('stepA_Ly').value) || 0;
     let lx = parseFloat(document.getElementById('stepA_Lx').value) || 1;
-    
-    // Eurocode 2 aspect ratio check calculation mechanics
+    let finishes = parseFloat(document.getElementById('stepA_finishes').value);
+    let qk = parseFloat(document.getElementById('stepA_qk').value);
+
+    // Read 3. Bending, 4. Shear & 5. Deflection Inputs
+    let beta_sx = parseFloat(document.getElementById('stepA_betaX').value);
+    let beta_sy = parseFloat(document.getElementById('stepA_betaY').value) || 0;
+    let beta_vx = parseFloat(document.getElementById('stepA_betaV').value) || 0.50;
+    let supportCond = document.getElementById('stepA_support').value;
+
+    if (isNaN(beta_sx)) {
+        alert("Please enter your Short Span Beta (βsx) coefficient!");
+        return;
+    }
+
+    // --- 1. SPECIFICATION CALCULATIONS (EC2 Cl. 4.4.1 & Table 5.8) ---
+    let c_min_b = barDia;
+    let delta_c_dev = 10;
+    let c_nom_dur = Math.max(c_min_b, c_min_dur) + delta_c_dev;
+    let c_nom_fire = axis_a - (barDia / 2);
+    let c_nom = Math.max(c_nom_dur, c_nom_fire);
+    let dx = h - c_nom - (barDia / 2);
+    let dy = h - c_nom - (1.5 * barDia);
+
+    // --- 2. ANALYSIS CALCULATIONS ---
     let ratio = ly / lx;
     global_slab_type = (ratio > 2.0) ? "oneWay" : "twoWay";
-    let typeLabel = (global_slab_type === "oneWay") ? "One-Way Layout (Ly/Lx > 2)" : "Two-Way Layout (Ly/Lx ≤ 2)";
-    
+    let typeLabel = (global_slab_type === "oneWay") ? "One-Way Slab (Ly/Lx > 2)" : "Two-Way Slab (Ly/Lx ≤ 2)";
     let gk_slab = (h / 1000) * 25;
     global_w_slab = (1.35 * (gk_slab + finishes)) + (1.5 * qk);
-    
-    let out = document.getElementById('stepA_output'); 
-    out.style.display = "block"; 
-    out.className = "output-panel pass";
-    
-    // Outputs the structural profile verification parameters into your clean dashboard lines
+
+    // --- 3. BENDING: As, As,min, As,max (EC2 Cl. 9.2.1.1) ---
+    let b_strip = 1000;
+    let fctm = 0.30 * Math.pow(fck, 2 / 3);
+    let min_ratio = Math.max(0.26 * (fctm / 500), 0.0013);
+    let As_min_x = min_ratio * b_strip * dx;
+    let As_min_y = min_ratio * b_strip * dy;
+    let As_max = 0.04 * b_strip * h; // EC2 Cl. 9.2.1.1(3): 0.04 Ac
+
+    // Short span (x)
+    let Msx = beta_sx * global_w_slab * (lx * lx);
+    let Kx = (Msx * 1000000) / (b_strip * dx * dx * fck);
+    let zx = Math.min(0.95 * dx, dx * (0.5 + Math.sqrt(Math.max(0, 0.25 - (Kx / 1.134)))));
+    let Asx_req = (Msx * 1000000) / (0.87 * 500 * zx);
+    let Asx_prov = Math.max(Asx_req, As_min_x);
+
+    // Long span (y)
+    let Msy = beta_sy * global_w_slab * (lx * lx);
+    let Ky = (Msy * 1000000) / (b_strip * dy * dy * fck);
+    let zy = Math.min(0.95 * dy, dy * (0.5 + Math.sqrt(Math.max(0, 0.25 - (Ky / 1.134)))));
+    let Asy_req = (Msy > 0) ? (Msy * 1000000) / (0.87 * 500 * zy) : 0;
+    let Asy_prov = Math.max(Asy_req, As_min_y);
+
+    let bendingPass = (Kx <= 0.167 && Ky <= 0.167 && Asx_prov <= As_max && Asy_prov <= As_max);
+
+    // --- 4. SHEAR RESISTANCE CHECK (EC2 Cl. 6.2.2) ---
+    let V_Ed = beta_vx * global_w_slab * lx;
+    let k_shear = Math.min(2.0, 1 + Math.sqrt(200 / dx));
+    let rho_1 = Math.min(0.02, Asx_prov / (b_strip * dx));
+    let v_min = 0.035 * Math.pow(k_shear, 1.5) * Math.sqrt(fck);
+    let v_Rdc = Math.max(0.12 * k_shear * Math.pow(100 * rho_1 * fck, 1 / 3), v_min);
+    let V_Rdc = (v_Rdc * b_strip * dx) / 1000;
+    let shearPass = V_Ed <= V_Rdc;
+
+    // --- 5. DEFLECTION CHECK (EC2 Eq. 7.16a) ---
+    let K_factor = (supportCond === "simply_supp") ? 1.0 : ((supportCond === "interior_span") ? 1.5 : 1.3);
+    let rho_0 = Math.sqrt(fck) * 0.001;
+    let rho = Asx_prov / (b_strip * dx);
+    let limit_Ld = K_factor * (11 + (1.5 * Math.sqrt(fck) * (rho_0 / rho)) + (3.2 * Math.sqrt(fck) * Math.pow(Math.max(0, (rho_0 / rho) - 1), 1.5)));
+    let actual_Ld = (lx * 1000) / dx;
+    let deflectionPass = actual_Ld <= limit_Ld;
+
+    let out = document.getElementById('stepA_output');
+    out.style.display = "block";
+    out.className = (bendingPass && shearPass && deflectionPass) ? "output-panel pass" : "output-panel fail";
+
     out.innerHTML = `
-        <div style="padding: 6px; line-height: 1.6; text-align: left;">
-            <p style="margin: 0 0 4px 0; font-size: 15px;">
-                <strong>Slab Aspect Ratio (Ly/Lx):</strong> ${ratio.toFixed(2)} &rarr; <span style="color: #1c446c; font-weight: bold;">${typeLabel}</span>
+        <div style="padding: 6px; line-height: 1.6; text-align: left; font-size: 14px;">
+            <div style="font-weight: bold; color: #1c446c; border-bottom: 1px solid rgba(0,0,0,0.15); margin-bottom: 4px;">1. SPECIFICATION</div>
+            <p style="margin: 0 0 8px 0;">
+                Nominal Cover: <strong>cnom = ${c_nom} mm</strong> (Durability = ${c_nom_dur} mm, Fire = ${c_nom_fire} mm) | Effective Depths: <strong>dx = ${dx} mm</strong>, <strong>dy = ${dy} mm</strong>
             </p>
-            <p style="margin: 0 0 4px 0; font-size: 15px;">
-                <strong>Factored Design Load (wEd):</strong> ${global_w_slab.toFixed(2)} kN/m²
+
+            <div style="font-weight: bold; color: #1c446c; border-bottom: 1px solid rgba(0,0,0,0.15); margin-bottom: 4px;">2. ANALYSIS</div>
+            <p style="margin: 0 0 8px 0;">
+                Ratio Ly/Lx = <strong>${ratio.toFixed(2)}</strong> (${typeLabel}) | Self-weight gk = ${gk_slab.toFixed(2)} kN/m² | <strong>Ultimate Load wEd = ${global_w_slab.toFixed(2)} kN/m²</strong>
             </p>
-            <p style="margin: 0 0 4px 0; font-size: 15px;">
-                <strong>Characteristic Slab Self-Weight (gk):</strong> ${gk_slab.toFixed(2)} kN/m²
+
+            <div style="font-weight: bold; color: #1c446c; border-bottom: 1px solid rgba(0,0,0,0.15); margin-bottom: 4px;">3. BENDING (As, As,min, As,max)</div>
+            <p style="margin: 0 0 2px 0;">
+                • <strong>Short Span (x):</strong> Msx = ${Msx.toFixed(2)} kNm/m &rarr; <strong>Asx = ${Math.round(Asx_prov)} mm²/m</strong> (As,min = ${Math.round(As_min_x)} mm²/m)
             </p>
-            <p style="margin: 0; font-size: 16px; color: #2ecc71;">
-                These values are saved! Proceed to run for next element, beam.
+            <p style="margin: 0 0 8px 0;">
+                • <strong>Long Span (y):</strong> Msy = ${Msy.toFixed(2)} kNm/m &rarr; <strong>Asy = ${Math.round(Asy_prov)} mm²/m</strong> (As,min = ${Math.round(As_min_y)} mm²/m) | Max Limit: <strong>As,max = ${Math.round(As_max)} mm²/m</strong> &rarr; <strong>${bendingPass ? "✅ OK" : "❌ FAIL"}</strong>
+            </p>
+
+            <div style="font-weight: bold; color: #1c446c; border-bottom: 1px solid rgba(0,0,0,0.15); margin-bottom: 4px;">4. SHEAR (EC2 Cl. 6.2.2)</div>
+            <p style="margin: 0 0 8px 0;">
+                Applied Shear VEd = <strong>${V_Ed.toFixed(2)} kN/m</strong> &le; Concrete Resistance VRd,c = <strong>${V_Rdc.toFixed(2)} kN/m</strong> &rarr; <strong>${shearPass ? "✅ PASS (No links needed)" : "❌ FAIL (Increase h)"}</strong>
+            </p>
+
+            <div style="font-weight: bold; color: #1c446c; border-bottom: 1px solid rgba(0,0,0,0.15); margin-bottom: 4px;">5. DEFLECTION (EC2 Eq. 7.16a)</div>
+            <p style="margin: 0 0 6px 0;">
+                Actual Lx/dx = <strong>${actual_Ld.toFixed(1)}</strong> &le; Allowable Limit = <strong>${limit_Ld.toFixed(1)}</strong> &rarr; <strong>${deflectionPass ? "✅ PASS" : "❌ FAIL (Increase h)"}</strong>
+            </p>
+
+            <p style="margin: 0; font-size: 14px; color: #1c446c; font-weight: bold;">
+                ✓ Slab data saved for Element 2: Beam.
             </p>
         </div>
     `;
 
-     document.getElementById('stepB_type').value = global_slab_type;
-      document.getElementById('stepB_type_display').value = (global_slab_type === "oneWay") ? "One-Way Layout Split" : "Two-Way Approximation";
+    document.getElementById('stepB_type').value = global_slab_type;
+    document.getElementById('stepB_type_display').value = (global_slab_type === "oneWay") ? "One-Way Layout Split" : "Two-Way Approximation";
 }
 
 
-  function runStepB() {
+function runStepB() {
     if (global_w_slab === 0) { 
         alert("Slab loading empty! Go back to Slide 5 and execute it first."); 
         return; 
     }
     
-    let L = parseFloat(document.getElementById('stepB_L').value);
-    let trib = parseFloat(document.getElementById('stepB_trib').value);
-    let distType = document.getElementById('stepB_type').value;
-    let wallH = parseFloat(document.getElementById('stepB_wallH').value);
+    // Read 1. Specification Inputs
     let b = parseFloat(document.getElementById('stepB_b').value);
     let d = parseFloat(document.getElementById('stepB_d').value);
+    let fck = parseFloat(document.getElementById('stepB_fck').value) || 30;
+    let d_prime = parseFloat(document.getElementById('stepB_dprime').value) || 40;
+    let fyk = 500;
 
-    // Structural load distribution mechanics
+    // Read 2. Analysis Inputs
+    let L = parseFloat(document.getElementById('stepB_L').value);
+    let trib = parseFloat(document.getElementById('stepB_trib').value);
+    let wallH = parseFloat(document.getElementById('stepB_wallH').value);
+    let distType = document.getElementById('stepB_type').value;
+
+    // Read 5. Deflection Support Condition
+    let supportCond = document.getElementById('stepB_support').value;
+
+    // --- 2. ANALYSIS CALCULATIONS ---
     let slab_contribution = (distType === "oneWay") ? global_w_slab * (trib / 2) : global_w_slab * (trib / 3);
-    let w_Ed = slab_contribution + (1.35 * (wallH * 2.6)) + (1.35 * (((b / 1000) * (d / 1000)) * 25));
+    let wall_load = 1.35 * (wallH * 2.6);
+    let beam_self = 1.35 * (((b / 1000) * (d / 1000)) * 25);
+    let w_Ed = slab_contribution + wall_load + beam_self;
     let V_Ed = (w_Ed * L) / 2; 
     let M_Ed = (w_Ed * L * L) / 8; 
     global_V_beam = V_Ed;
 
-    // Eurocode 2 stress verification factor (K)
-    let K = (M_Ed * 1000000) / (b * (d * d) * 30); 
-    let out = document.getElementById('stepB_output'); 
-    out.style.display = "block";
-    
-    if (K > 0.167) { 
-        out.className = "output-panel fail"; 
-        out.innerHTML = `
-            <div style="padding: 6px; color: #e74c3c;">
-                <strong>❌ Section Overstressed (K = ${K.toFixed(3)} &gt; 0.167)!</strong>
-                <p style="margin: 4px 0 0 0; font-size: 13px; color: #f39c12;">Action required: Increase beam width (b) or effective depth (d).</p>
-            </div>
-        `; 
-        return; 
+    // --- 3. BENDING: Singly vs Doubly Reinforced & As,min / As,max (EC2 Cl. 9.2.1.1) ---
+    let fctm = 0.30 * Math.pow(fck, 2 / 3);
+    let As_min = Math.max(0.26 * (fctm / fyk), 0.0013) * b * d;
+    let As_max = 0.04 * b * (d + d_prime); // 0.04 Ac
+
+    let K = (M_Ed * 1000000) / (b * (d * d) * fck); 
+    let K_bal = 0.167;
+    let beamTypeText = "";
+    let As1_req = 0;
+    let As2_req = 0;
+    let bendingDetail = "";
+
+    if (K <= K_bal) {
+        beamTypeText = `Singly Reinforced (K = ${K.toFixed(3)} &le; 0.167)`;
+        let z = Math.min(0.95 * d, d * (0.5 + Math.sqrt(0.25 - (K / 1.134)))); 
+        As1_req = Math.max((M_Ed * 1000000) / (0.87 * fyk * z), As_min);
+        As2_req = 0;
+        bendingDetail = `Bottom Steel <strong>As1 = ${Math.round(As1_req)} mm²</strong> (min: ${Math.round(As_min)} mm², max: ${Math.round(As_max)} mm²)`;
+    } else {
+        beamTypeText = `Doubly Reinforced (K = ${K.toFixed(3)} &gt; 0.167)`;
+        let z_bal = d * (0.5 + Math.sqrt(0.25 - (K_bal / 1.134)));
+        As2_req = ((K - K_bal) * fck * b * (d * d)) / (0.87 * fyk * (d - d_prime));
+        As1_req = Math.max(((K_bal * fck * b * (d * d)) / (0.87 * fyk * z_bal)) + As2_req, As_min);
+        bendingDetail = `Bottom Steel <strong>As1 = ${Math.round(As1_req)} mm²</strong> | Top Compression Steel <strong>As2 = ${Math.round(As2_req)} mm²</strong> (max: ${Math.round(As_max)} mm²)`;
+    }
+    let bendingPass = (As1_req <= As_max && As2_req <= As_max);
+
+    // --- 4. SHEAR: Concrete Strut & Shear Links (EC2 Cl. 6.2.3) ---
+    let v1_term = 0.36 * b * d * fck * (1 - (fck / 250)) / 1000;
+    let V_Rd_max22 = v1_term / 2.9;
+    let V_Rd_max45 = v1_term / 2.0;
+    let Asw_s_min = (0.08 * Math.sqrt(fck) * b) / fyk;
+    let shearDetail = "";
+    let shearPass = true;
+
+    if (V_Ed <= V_Rd_max22) {
+        let cot_theta = 2.5;
+        let Asw_s = Math.max((V_Ed * 1000) / (0.78 * d * fyk * cot_theta), Asw_s_min);
+        shearDetail = `VEd (${V_Ed.toFixed(1)} kN) &le; VRd,max(22&deg;) (${V_Rd_max22.toFixed(0)} kN) &rarr; Use <strong>&theta; = 22&deg; (cot &theta; = 2.5)</strong> | Links: <strong>Asw/s = ${Asw_s.toFixed(2)} mm²/mm</strong> (min: ${Asw_s_min.toFixed(2)}) ✅`;
+    } else if (V_Ed <= V_Rd_max45) {
+        let sin_val = (V_Ed * 1000) / (0.18 * b * d * fck * (1 - (fck / 250)));
+        let theta_rad = 0.5 * Math.asin(Math.min(1, sin_val));
+        let theta_deg = theta_rad * (180 / Math.PI);
+        let cot_theta = 1 / Math.tan(theta_rad);
+        let Asw_s = Math.max((V_Ed * 1000) / (0.78 * d * fyk * cot_theta), Asw_s_min);
+        shearDetail = `VRd,max(22&deg;) &lt; VEd (${V_Ed.toFixed(1)} kN) &le; VRd,max(45&deg;) (${V_Rd_max45.toFixed(0)} kN) &rarr; <strong>&theta; = ${theta_deg.toFixed(1)}&deg; (cot &theta; = ${cot_theta.toFixed(2)})</strong> | Links: <strong>Asw/s = ${Asw_s.toFixed(2)} mm²/mm</strong> ✅`;
+    } else {
+        shearPass = false;
+        shearDetail = `<span style="color:#e74c3c;"><strong>❌ Strut Crushing Failure:</strong> VEd (${V_Ed.toFixed(1)} kN) &gt; VRd,max(45&deg;) (${V_Rd_max45.toFixed(0)} kN). Enlarge b or d!</span>`;
     }
 
-    // Reinforcement design lever arm calculation (z)
-    let z = Math.min(0.95 * d, d * (0.5 + Math.sqrt(0.25 - (K / 1.134)))); 
-    let As_req = (M_Ed * 1000000) / (0.87 * 500 * z);
+    // --- 5. DEFLECTION: Span-to-Effective Depth Ratio (EC2 Eq. 7.16a / 7.16b) ---
+    let K_factor = (supportCond === "end_span") ? 1.3 : ((supportCond === "interior_span") ? 1.5 : 1.0);
+    let rho_0 = Math.sqrt(fck) * 0.001;
+    let rho = As1_req / (b * d);
+    let rho_prime = As2_req / (b * d);
+    let limit_Ld = 0;
+
+    if (rho <= rho_0) {
+        limit_Ld = K_factor * (11 + (1.5 * Math.sqrt(fck) * (rho_0 / rho)) + (3.2 * Math.sqrt(fck) * Math.pow((rho_0 / rho) - 1, 1.5)));
+    } else {
+        limit_Ld = K_factor * (11 + (1.5 * Math.sqrt(fck) * (rho_0 / (rho - rho_prime))) + ((1 / 12) * Math.sqrt(fck) * Math.sqrt(rho_prime / rho_0)));
+    }
+
+    let actual_Ld = (L * 1000) / d;
+    let deflectionPass = actual_Ld <= limit_Ld;
+
+    let out = document.getElementById('stepB_output'); 
+    out.style.display = "block";
+    out.className = (bendingPass && shearPass && deflectionPass) ? "output-panel pass" : "output-panel fail"; 
     
-    out.className = "output-panel pass"; 
-    
-    // Output formatted with the structural profile type clearly shown on its own line
     out.innerHTML = `
-        <div style="padding: 6px; line-height: 1.6; text-align: left;">
-            <p style="margin: 0 0 4px 0; font-size: 14px; color: #555555;">
-                <strong>Slab Distribution Profile Passed:</strong> ${distType === "oneWay" ? "One-Way Layout" : "Two-Way Layout"}
+        <div style="padding: 6px; line-height: 1.6; text-align: left; font-size: 14px;">
+            <div style="font-weight: bold; color: #1c446c; border-bottom: 1px solid rgba(0,0,0,0.15); margin-bottom: 4px;">1. SPECIFICATION</div>
+            <p style="margin: 0 0 8px 0;">
+                Section: <strong>b = ${b} mm, d = ${d} mm</strong> (d' = ${d_prime} mm) | Concrete <strong>fck = ${fck} MPa</strong>, Steel <strong>fyk = 500 MPa</strong>
             </p>
-            <p style="margin: 0 0 4px 0; font-size: 15px;">
-                <strong>Combined Design Load (wEd):</strong> ${w_Ed.toFixed(1)} kN/m
+
+            <div style="font-weight: bold; color: #1c446c; border-bottom: 1px solid rgba(0,0,0,0.15); margin-bottom: 4px;">2. ANALYSIS</div>
+            <p style="margin: 0 0 8px 0;">
+                Slab Profile: <strong>${distType === "oneWay" ? "One-Way" : "Two-Way"}</strong> | Ultimate Load <strong>wEd = ${w_Ed.toFixed(1)} kN/m</strong> | Max Moment <strong>MEd = ${M_Ed.toFixed(1)} kNm</strong> | Max Shear <strong>VEd = ${V_Ed.toFixed(1)} kN</strong>
             </p>
-            <p style="margin: 0 0 4px 0; font-size: 15px;">
-                <strong>Design Ultimate Bending Moment (MEd):</strong> ${M_Ed.toFixed(1)} kNm
+
+            <div style="font-weight: bold; color: #1c446c; border-bottom: 1px solid rgba(0,0,0,0.15); margin-bottom: 4px;">3. BENDING (As, As,min, As,max)</div>
+            <p style="margin: 0 0 8px 0;">
+                Section Type: <strong>${beamTypeText}</strong> &rarr; ${bendingDetail} ${bendingPass ? "✅" : "❌"}
             </p>
-            <p style="margin: 0; font-size: 16px; color: #2ecc71;">
-                <strong>Required Main Tension Steel Area (As):</strong> ${Math.round(As_req)} mm²
+
+            <div style="font-weight: bold; color: #1c446c; border-bottom: 1px solid rgba(0,0,0,0.15); margin-bottom: 4px;">4. SHEAR (EC2 Cl. 6.2.3)</div>
+            <p style="margin: 0 0 8px 0;">
+                ${shearDetail}
+            </p>
+
+            <div style="font-weight: bold; color: #1c446c; border-bottom: 1px solid rgba(0,0,0,0.15); margin-bottom: 4px;">5. DEFLECTION (EC2 Eq. 7.16)</div>
+            <p style="margin: 0 0 6px 0;">
+                Actual L/d = <strong>${actual_Ld.toFixed(1)}</strong> &le; Allowable Limit = <strong>${limit_Ld.toFixed(1)}</strong> &rarr; <strong>${deflectionPass ? "✅ PASS" : "❌ FAIL (Increase Beam Depth d)"}</strong>
+            </p>
+
+            <p style="margin: 0; font-size: 14px; color: #1c446c; font-weight: bold;">
+                ✓ Beam reaction VEd (${V_Ed.toFixed(1)} kN) saved for Element 3: Column.
             </p>
         </div>
     `;
@@ -569,6 +847,8 @@
     document.getElementById('beam_canvas_box').style.setProperty('display', 'flex', 'important');
     renderSfdBmd('beamCanvas', L, V_Ed, M_Ed);
 }
+
+
 
 function runStepC() {
     // 1. Guard check to verify preceding calculations are populated
@@ -583,7 +863,7 @@ function runStepC() {
     let h = parseFloat(document.getElementById('stepC_h').value);
     let barDia = parseFloat(document.getElementById('stepC_dia').value);
     
-    // Fetch new slenderness inputs from your updated HTML elements
+    // Fetch slenderness inputs from your HTML elements
     let clearHeightMeters = parseFloat(document.getElementById('stepC_height').value);
     let betaFactor = parseFloat(document.getElementById('stepC_beta').value);
 
@@ -599,39 +879,29 @@ function runStepC() {
     // ========================================================
     // 📝 STRUCTURAL GEOMETRY DIMENSION GENERATORS
     // ========================================================
-    // Moved these up here so lambda_actual is created BEFORE the code checks it below!
     let effectiveHeight0 = betaFactor * (clearHeightMeters * 1000);
-    let radiusOfGyration = h / Math.sqrt(12);
+    let radiusOfGyration = Math.min(b, h) / Math.sqrt(12); // Buckles about weaker axis
     let lambda_actual = effectiveHeight0 / radiusOfGyration;
 
     // ========================================================
     // 📝 EUROCODE 2 ADVANCED SLENDERNESS LIMIT (TRUE VARIABLE MATRIX)
     // ========================================================
-    // 1. Define standard Eurocode sub-coefficients
     let EC2_A = 0.7; // Creep factor
     let EC2_B = 1.1; // Reinforcement ratio factor
     let EC2_C = 0.7; // Moment curvature factor
+    let f_cd = (0.85 * 30) / 1.5; // 17.0 MPa for C30/37 concrete
 
-    // 2. Calculate design compressive strength f_cd = 0.85 * f_ck / 1.5
-    let f_cd = (0.85 * 30) / 1.5; // Evaluates to 17.0 MPa for C30/37 concrete
-
-    // 3. Compute relative axial force: n = N_Ed / (Ac * f_cd)
     let relative_axial_n = (total_N_Ed * 1000) / (Ac * f_cd);
-
-    // Guard check: Eurocode dictates if n is extremely tiny, clamp it to prevent errors
     if (relative_axial_n < 0.1) relative_axial_n = 0.1; 
 
-    // 4. Compute your TRUE exact dynamic Eurocode slenderness limit!
     let lambda_limit = (20 * EC2_A * EC2_B * EC2_C) / Math.sqrt(relative_axial_n);
 
     let out = document.getElementById('stepC_output'); 
     out.style.display = "block";
 
-    // Dynamically read text labels from your new dropdown selector to display them perfectly
     let fixitySelect = document.getElementById('stepC_beta');
     let chosenFixityLabel = fixitySelect.options[fixitySelect.selectedIndex].text;
 
-    // Verify that the element passes slenderness thresholds first before proceeding to design capacities
     if (lambda_actual > lambda_limit) {
         out.className = "output-panel fail"; 
         out.innerHTML = `
@@ -647,25 +917,42 @@ function runStepC() {
             </div>
         `;
         document.getElementById('col_canvas_box').style.display = "none";
-        return; // STOPS SCRIPT DEAD HERE
+        return;
     }
 
     // ========================================================
-    // 🏗️ PROCEED WITH DESIGN CAPACITY CHECKS ONLY IF SLENDER PASSES
+    // 🏗️ DESIGN CAPACITY, REINFORCEMENT LIMITS & MOMENT OF RESISTANCE
     // ========================================================
-
     let ex = Math.max(b / 30, 20); 
     let ey = Math.max(h / 30, 20); 
     let biaxial_reduction_factor = 0.85; 
-
     let N_Rd = biaxial_reduction_factor * (0.567 * 30 * (Ac - Asc) + 0.87 * 500 * Asc) / 1000;
 
-    if (total_N_Ed <= N_Rd) {
+    // Eurocode 2 Cl. 9.5.2 Minimum & Maximum Column Reinforcement Check
+    let Asc_min = Math.max((0.10 * total_N_Ed * 1000) / (0.87 * 500), 0.002 * Ac);
+    let Asc_max = 0.04 * Ac;
+    let steelLimitsPass = (Asc >= Asc_min && Asc <= Asc_max);
+
+    // Moment of Resistance via Rectangular Stress Block Equilibrium (Fcc = Fst)
+    let d_prime = 40;
+    let d_col = h - d_prime;
+    let As_tension = Asc / 2; // 2 bars on tension face
+    let F_st = 0.87 * 500 * As_tension; // N
+    let x_na = F_st / (0.454 * 30 * b); // Neutral axis depth from 0.567*fck*(0.8x)*b
+    let x_lim = 0.617 * d_col;
+    let z_arm = d_col - (0.4 * x_na);
+    let M_Rd = (F_st * z_arm) / 1000000; // kNm
+    let M_Ed_min = total_N_Ed * (ey / 1000); // Minimum eccentricity moment (kNm)
+    let momentPass = M_Ed_min <= M_Rd;
+
+    let allPass = (total_N_Ed <= N_Rd) && momentPass && steelLimitsPass;
+
+    if (allPass) {
         out.className = "output-panel pass"; 
         out.innerHTML = `
             <div style="padding: 6px; line-height: 1.5; text-align: left; color: #265416;">
                 <p style="margin: 0 0 6px 0; font-size: 14px; font-weight: bold; color: #2e7d32;">
-                    🟢 STATUS: SHORT / NONSENDER BRACED COLUMN CONFIRMED
+                    🟢 STATUS: SHORT / NONSLENDER BRACED COLUMN CONFIRMED
                 </p>
                 <div style="font-size: 11px; background: rgba(255,255,255,0.7); padding: 4px; border-radius: 4px; margin-bottom: 6px; color:#333; font-family: monospace; line-height: 1.4;">
                     λ_actual = ${lambda_actual.toFixed(1)} ≤ λ_limit = ${lambda_limit.toFixed(1)} (${chosenFixityLabel})<br>
@@ -674,9 +961,16 @@ function runStepC() {
                 <p style="margin: 0 0 4px 0; font-size: 15px;">
                     <strong>✅ BIAXIAL CAPACITY PASS: N_Ed (${total_N_Ed.toFixed(1)} kN) ≤ N_Rd (${N_Rd.toFixed(1)} kN)</strong>
                 </p>
+                <p style="margin: 0 0 4px 0; font-size: 14px; color: #1c446c;">
+                    <strong>✅ REINFORCEMENT LIMITS (EC2 Cl. 9.5.2): Asc = ${Math.round(Asc)} mm²</strong>
+                    <span style="font-size: 12px; color: #444;"> [Min: ${Math.round(Asc_min)} mm², Max: ${Math.round(Asc_max)} mm²]</span>
+                </p>
+                <p style="margin: 0 0 4px 0; font-size: 14px; color: #1c446c;">
+                    <strong>✅ MOMENT OF RESISTANCE (Fcc = Fst): M_Ed (${M_Ed_min.toFixed(1)} kNm) ≤ M_Rd (${M_Rd.toFixed(1)} kNm)</strong>
+                    <span style="font-size: 12px; color: #444;"> [x = ${x_na.toFixed(1)} mm ${x_na <= x_lim ? '≤ 0.617d' : '> 0.617d'}, z = ${z_arm.toFixed(1)} mm]</span>
+                </p>
                 <p style="margin: 0; font-size: 12px; color: #555555; font-style: italic;">
-                    Nominal Eccentricities: ex = ${ex.toFixed(0)}mm, ey = ${ey.toFixed(0)}mm<br>
-                    Profile Detailing Callout: 4T${barDia} (${Math.round(Asc)} mm²) Short Nonslender Braced Column Stack
+                    Nominal Eccentricities: ex = ${ex.toFixed(0)}mm, ey = ${ey.toFixed(0)}mm | Detailing: 4T${barDia} Short Nonslender Braced Column Stack
                 </p>
             </div>
         `;
@@ -687,17 +981,19 @@ function runStepC() {
         out.innerHTML = `
             <div style="padding: 6px; color: #8a241b; text-align: left;">
                 <p style="margin: 0 0 4px 0; font-weight: bold; color: #c62828;">
-                    🟢 SLENDERNESS RATIO PASSED (${lambda_actual.toFixed(1)} ≤ ${lambda_limit.toFixed(1)}) BUT AXIAL CAPACITY EXCEEDED!
+                    🟢 SLENDERNESS PASSED (${lambda_actual.toFixed(1)} ≤ ${lambda_limit.toFixed(1)}) BUT SECTION CHECK FAILED!
                 </p>
-                <strong>❌ STRESS OVERLOAD! Enlarge your section cross-section dimensions.</strong>
+                <strong>❌ DESIGN CHECK FAILED! Adjust column dimensions (b, h) or rebar diameter.</strong>
                 <p style="margin: 4px 0 0 0; font-size: 13px; color: #b94a48;">
-                    Applied load N_Ed (${total_N_Ed.toFixed(1)} kN) exceeds Ultimate Nonslender Biaxial Resistance Capacity N_Rd (${N_Rd.toFixed(1)} kN).
+                    • Axial: N_Ed (${total_N_Ed.toFixed(1)} kN) vs N_Rd (${N_Rd.toFixed(1)} kN)<br>
+                    • Moment: M_Ed (${M_Ed_min.toFixed(1)} kNm) vs M_Rd (${M_Rd.toFixed(1)} kNm)<br>
+                    • Steel Limits (EC2 Cl. 9.5.2): Asc = ${Math.round(Asc)} mm² (Allowed: ${Math.round(Asc_min)} – ${Math.round(Asc_max)} mm²)
                 </p>
             </div>
         `; 
         document.getElementById('col_canvas_box').style.display = "none"; 
     }
-} // This single closing bracket cleanly shuts the runStepC master function loop container!
+}
 
 
 

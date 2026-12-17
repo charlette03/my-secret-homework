@@ -365,6 +365,11 @@
         <!-- Calculated Output Dashboard Area -->
         <div id="stepA_output" class="output-panel" style="text-align: left; line-height: 1.6;"></div>
 
+        <!-- SLAB BOTTOM REINFORCEMENT DETAILING CANVAS -->
+        <div class="canvas-container" id="slab_canvas_box" style="display: none; background: white; padding: 15px; border-radius: 8px; margin: 18px auto; max-width: 100%; box-sizing: border-box; justify-content: center;">
+            <canvas id="slabCanvas" width="460" height="360" style="max-width: 100%; height: auto;"></canvas>
+        </div>
+    
         <!-- Layout Navigation Panel -->
         <div class="nav-btn-row">
             <button class="back-btn" onclick="switchSlide('slide-5', 'slide-4')">Back</button>
@@ -581,6 +586,19 @@
           }, 400);
       }
 
+function getSlabBarDetailing(As_req, barDia, h) {
+    let areaOneBar = Math.PI * (barDia * barDia) / 4;
+    let maxSpacing = Math.min(3 * h, 400);
+
+    let standardSpacings = new Array(300, 250, 200, 175, 150, 125, 100);
+
+    for (let s of standardSpacings) {
+        if (s <= maxSpacing && (areaOneBar * 1000) / s >= As_req) {
+            return { spacing: s, As_prov: Math.round((areaOneBar * 1000) / s) };
+        }
+    }
+    return { spacing: 75, As_prov: Math.round((areaOneBar * 1000) / 75) };
+}
 
 function runStepA() {
     // Read 1. Specification Inputs
@@ -645,6 +663,12 @@ function runStepA() {
     let Asy_req = (Msy > 0) ? (Msy * 1000000) / (0.87 * 500 * zy) : 0;
     let Asy_prov = Math.max(Asy_req, As_min_y);
 
+    let barX = getSlabBarDetailing(Math.max(Asx_req, As_min_x), barDia, h);
+let barY = getSlabBarDetailing(Math.max(Asy_req, As_min_y), barDia, h);
+let calloutBB = `H${barDia}-${barX.spacing}(BB)`;
+let calloutBT = `H${barDia}-${barY.spacing}(BT)`;
+
+
     let bendingPass = (Kx <= 0.167 && Ky <= 0.167 && Asx_prov <= As_max && Asy_prov <= As_max);
 
     // --- 4. SHEAR RESISTANCE CHECK (EC2 Cl. 6.2.2) ---
@@ -706,6 +730,117 @@ function runStepA() {
 
     document.getElementById('stepB_type').value = global_slab_type;
     document.getElementById('stepB_type_display').value = (global_slab_type === "oneWay") ? "One-Way Layout Split" : "Two-Way Approximation";
+
+    document.getElementById('slab_canvas_box').style.setProperty('display', 'flex', 'important');
+    renderSlabDetailing('slabCanvas', lx, ly, calloutBB, calloutBT);
+
+}
+
+function renderSlabDetailing(canvasId, lx, ly, calloutBB, calloutBT) {
+    let canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    let ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    let panelW = (ly > lx) ? 230 : 190;
+    let panelH = 190;
+    let left = (canvas.width - panelW) / 2 + 15;
+    let top = 55;
+    let right = left + panelW;
+    let bottom = top + panelH;
+
+    // 1. Outer Slab Boundary & Dashed Supporting Beams
+    ctx.strokeStyle = "#111";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(left, top, panelW, panelH);
+
+    ctx.save();
+    ctx.setLineDash(new Array(5, 4));
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "#555";
+    ctx.strokeRect(left + 6, top + 6, panelW - 12, panelH - 12);
+    ctx.restore();
+
+    // 2. Four Corner Columns
+    ctx.fillStyle = "#111";
+    ctx.fillRect(left - 6, top - 6, 12, 12);
+    ctx.fillRect(right - 6, top - 6, 12, 12);
+    ctx.fillRect(left - 6, bottom - 6, 12, 12);
+    ctx.fillRect(right - 6, bottom - 6, 12, 12);
+
+    // 3. Horizontal Bar Line (Bottom-Bottom / BB)
+    let barYPos = top + 45;
+    ctx.strokeStyle = "#1565c0";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(left + 12, barYPos);
+    ctx.lineTo(right - 12, barYPos);
+    ctx.moveTo(left + 12, barYPos - 5); ctx.lineTo(left + 12, barYPos + 5);
+    ctx.moveTo(right - 12, barYPos - 5); ctx.lineTo(right - 12, barYPos + 5);
+    ctx.stroke();
+
+    ctx.fillStyle = "#1565c0";
+    ctx.font = "bold 12px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(calloutBB, (left + right) / 2, barYPos - 8);
+
+    // 4. Vertical Bar Line (Bottom-Top / BT)
+    let barXPos = right - 45;
+    ctx.strokeStyle = "#c62828";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(barXPos, top + 12);
+    ctx.lineTo(barXPos, bottom - 12);
+    ctx.moveTo(barXPos - 5, top + 12); ctx.lineTo(barXPos + 5, top + 12);
+    ctx.moveTo(barXPos - 5, bottom - 12); ctx.lineTo(barXPos + 5, bottom - 12);
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(barXPos - 8, (top + bottom) / 2 + 10);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = "#c62828";
+    ctx.font = "bold 12px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(calloutBT, 0, 0);
+    ctx.restore();
+
+    // 5. Center Slab Tag
+    ctx.fillStyle = "#222";
+    ctx.font = "bold 14px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("SLAB PANEL", (left + right) / 2 - 15, (top + bottom) / 2 + 15);
+
+    // 6. Dimension Lines (Ly & Lx in mm)
+    ctx.strokeStyle = "#333";
+    ctx.fillStyle = "#333";
+    ctx.lineWidth = 1;
+    ctx.font = "12px Arial";
+
+    let dimX = left - 35;
+    ctx.beginPath();
+    ctx.moveTo(left - 10, top); ctx.lineTo(dimX - 5, top);
+    ctx.moveTo(left - 10, bottom); ctx.lineTo(dimX - 5, bottom);
+    ctx.moveTo(dimX, top); ctx.lineTo(dimX, bottom);
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(dimX - 8, (top + bottom) / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillText(Math.round(ly * 1000) + " mm", 0, 0);
+    ctx.restore();
+
+    let dimY = bottom + 30;
+    ctx.beginPath();
+    ctx.moveTo(left, bottom + 10); ctx.lineTo(left, dimY + 5);
+    ctx.moveTo(right, bottom + 10); ctx.lineTo(right, dimY + 5);
+    ctx.moveTo(left, dimY); ctx.lineTo(right, dimY);
+    ctx.stroke();
+    ctx.fillText(Math.round(lx * 1000) + " mm", (left + right) / 2, dimY - 6);
+
+    // 7. Drawing Title Footer
+    ctx.fillStyle = "#111";
+    ctx.font = "bold 12px Arial";
+    ctx.fillText("BOTTOM REINFORCEMENT PLAN", canvas.width / 2, canvas.height - 15);
 }
 
 

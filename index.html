@@ -432,6 +432,19 @@
                 <input type="text" id="stepB_type_display" value="Auto-Calculated From Ly/Lx" disabled style="width: 100%; padding: 8px; border-radius: 6px; text-align: center; background: rgba(255,255,255,0.15); color: #ffffff; font-weight: bold; border: 1px solid rgba(255,255,255,0.3); cursor: not-allowed; box-sizing: border-box;">
                 <input type="hidden" id="stepB_type" value="twoWay">
             </div>
+            <div style="flex: 1; min-width: 170px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepB_P">Point Load, P (kN):</label>
+                <input type="number" id="stepB_P" value="0" step="0.5" min="0" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1; min-width: 170px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepB_a">Load Dist. a (m):</label>
+                <input type="number" id="stepB_a" value="0" step="0.01" min="0" style="text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1; min-width: 170px; background: rgba(255,255,255,0.06); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;">
+                <label for="stepB_w2">Extra Lower UDL, w2 (kN/m):</label>
+                <input type="number" id="stepB_w2" value="0" step="0.5" min="0" style="text-align: center; font-weight: bold;">
+            </div>
+
         </div>
 
         <!-- ==================== 3. BENDING, 4. SHEAR & 5. DEFLECTION ==================== -->
@@ -863,6 +876,11 @@ function runStepB() {
     let wallH = parseFloat(document.getElementById('stepB_wallH').value);
     let distType = document.getElementById('stepB_type').value;
 
+    let P_load = parseFloat(document.getElementById('stepB_P').value) || 0;
+    let a_dist = Math.min(parseFloat(document.getElementById('stepB_a').value) || 0, L);
+    let w2_udl = parseFloat(document.getElementById('stepB_w2').value) || 0;
+
+
     // Read 5. Deflection Support Condition
     let supportCond = document.getElementById('stepB_support').value;
 
@@ -870,10 +888,27 @@ function runStepB() {
     let slab_contribution = (distType === "oneWay") ? global_w_slab * (trib / 2) : global_w_slab * (trib / 3);
     let wall_load = 1.35 * (wallH * 2.6);
     let beam_self = 1.35 * (((b / 1000) * (d / 1000)) * 25);
+
     let w_Ed = slab_contribution + wall_load + beam_self;
-    let V_Ed = (w_Ed * L) / 2; 
-    let M_Ed = (w_Ed * L * L) / 8; 
-    global_V_beam = V_Ed;
+
+let b_len = L - a_dist;
+let total_load = (w_Ed * L) + (w2_udl * b_len) + P_load;
+let R_B = ((0.5 * w_Ed * L * L) + (w2_udl * b_len * (a_dist + 0.5 * b_len)) + (P_load * a_dist)) / L;
+let R_A = total_load - R_B;
+
+let V_Ed = Math.max(Math.abs(R_A), Math.abs(R_B));
+global_V_beam = V_Ed;
+
+let M_Ed = 0;
+for (let i = 0; i <= 400; i++) {
+    let x = (L * i) / 400;
+    let m_x = (R_A * x) - (0.5 * w_Ed * x * x);
+    if (x > a_dist) {
+        m_x -= P_load * (x - a_dist) + 0.5 * w2_udl * Math.pow(x - a_dist, 2);
+    }
+    if (m_x > M_Ed) M_Ed = m_x;
+}
+
 
     // --- 3. BENDING: Singly vs Doubly Reinforced & As,min / As,max (EC2 Cl. 9.2.1.1) ---
     let fctm = 0.30 * Math.pow(fck, 2 / 3);
@@ -980,7 +1015,9 @@ function runStepB() {
     `;
     
     document.getElementById('beam_canvas_box').style.setProperty('display', 'flex', 'important');
-    renderSfdBmd('beamCanvas', L, V_Ed, M_Ed);
+
+    renderSfdBmd('beamCanvas', L, R_A, R_B, w_Ed, w2_udl, P_load, a_dist, M_Ed);
+
 }
 
 
@@ -1134,30 +1171,50 @@ function runStepC() {
 
 
 
-      // FIXED: Adjusted plotting points to align flawlessly centered inside your large 750px width window bounds!
-      function renderSfdBmd(canvasId, span, maxV, maxM) {
-          let ctx = document.getElementById(canvasId).getContext('2d'); 
-          ctx.clearRect(0, 0, 750, 200);
-          ctx.font = "bold 11px Arial"; 
-          ctx.lineWidth = 2;
-          
-          // Plot boundaries
-          const startX = 140;
-          const endX = 660;
-          const midX = startX + (endX - startX) / 2;
-          
-          // SFD Render Block (Y-axis centered at 55px)
-          ctx.strokeStyle = "#333"; ctx.beginPath(); ctx.moveTo(startX, 55); ctx.lineTo(endX, 55); ctx.stroke();
-          ctx.strokeStyle = "#f44336"; ctx.fillStyle = "rgba(244, 67, 54, 0.08)";
-          ctx.beginPath(); ctx.moveTo(startX, 25); ctx.lineTo(endX, 85); ctx.lineTo(endX, 55); ctx.lineTo(startX, 55); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#333"; ctx.fillText("SFD (kN)", startX - 85, 58); ctx.fillText("+" + maxV.toFixed(1), startX, 18); ctx.fillText("-" + maxV.toFixed(1), endX - 45, 98);
-          
-          // BMD Render Block (Y-axis centered at 145px)
-          ctx.strokeStyle = "#333"; ctx.beginPath(); ctx.moveTo(startX, 145); ctx.lineTo(endX, 145); ctx.stroke();
-          ctx.strokeStyle = "#2196F3"; ctx.fillStyle = "rgba(33, 150, 243, 0.08)";
-          ctx.beginPath(); ctx.moveTo(startX, 145); ctx.quadraticCurveTo(midX, 185, endX, 145); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#333"; ctx.fillText("BMD (kNm)", startX - 90, 148); ctx.fillText(maxM.toFixed(1), midX - 15, 198);
-      }
+function renderSfdBmd(canvasId, L, R_A, R_B, w1, w2, P, a, maxM) {
+    let ctx = document.getElementById(canvasId).getContext('2d'); 
+    ctx.clearRect(0, 0, 750, 200);
+    ctx.font = "bold 11px Arial"; 
+    ctx.lineWidth = 2;
+    
+    const startX = 140, endX = 660, spanW = endX - startX;
+    let maxV = Math.max(Math.abs(R_A), Math.abs(R_B), 1);
+    let safeMaxM = Math.max(maxM, 1);
+
+    // SFD Render (Y = 55)
+    ctx.strokeStyle = "#333"; ctx.beginPath(); ctx.moveTo(startX, 55); ctx.lineTo(endX, 55); ctx.stroke();
+    ctx.strokeStyle = "#f44336"; ctx.fillStyle = "rgba(244, 67, 54, 0.10)";
+    ctx.beginPath(); ctx.moveTo(startX, 55);
+    for (let i = 0; i <= 200; i++) {
+        let x = (L * i) / 200;
+        let v_before = R_A - (w1 * x) - ((x > a) ? w2 * (x - a) : 0);
+        let px = startX + (x / L) * spanW;
+        ctx.lineTo(px, 55 - (v_before / maxV) * 32);
+        if (P > 0 && i < 200 && x <= a && (L * (i + 1)) / 200 > a) {
+            ctx.lineTo(px, 55 - ((v_before - P) / maxV) * 32);
+        }
+    }
+    ctx.lineTo(endX, 55); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#333"; ctx.fillText("SFD (kN)", startX - 85, 58);
+    ctx.fillText("+" + R_A.toFixed(1), startX, 18); ctx.fillText("-" + R_B.toFixed(1), endX - 45, 98);
+
+    // BMD Render (Y = 145)
+    ctx.strokeStyle = "#333"; ctx.beginPath(); ctx.moveTo(startX, 145); ctx.lineTo(endX, 145); ctx.stroke();
+    ctx.strokeStyle = "#2196F3"; ctx.fillStyle = "rgba(33, 150, 243, 0.10)";
+    ctx.beginPath(); ctx.moveTo(startX, 145);
+    let peakX = startX + spanW / 2;
+    for (let i = 0; i <= 200; i++) {
+        let x = (L * i) / 200;
+        let m_x = (R_A * x) - (0.5 * w1 * x * x) - ((x > a) ? (P * (x - a) + 0.5 * w2 * Math.pow(x - a, 2)) : 0);
+        let px = startX + (x / L) * spanW;
+        if (Math.abs(m_x - maxM) < 0.05) peakX = px;
+        ctx.lineTo(px, 145 + (m_x / safeMaxM) * 38);
+    }
+    ctx.lineTo(endX, 145); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#333"; ctx.fillText("BMD (kNm)", startX - 90, 148);
+    ctx.fillText(maxM.toFixed(1) + " kNm", peakX - 20, 198);
+}
+
 
       function renderColumnSection(b, h, barDia) {
           let ctx = document.getElementById('colCanvas').getContext('2d'); 
